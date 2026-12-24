@@ -39,6 +39,12 @@ npm run live-check -- 5900017078731   # własny kod kreskowy
    - **Android**: przyciskiem „Scan QR code” w aplikacji Expo Go.
 4. Komputer z `npm start` musi być włączony przez cały czas testu: Expo Go pobiera z niego kod.
 
+Gdy telefon się nie łączy:
+- iPhone: przy pierwszym uruchomieniu Expo Go zapyta o dostęp do „sieci lokalnej” – zezwól
+  (Ustawienia → Expo Go → Sieć lokalna).
+- Zapora na komputerze (Ubuntu): `sudo ufw allow 8081/tcp`.
+- Tunel (`npm run start:tunnel`) wymaga darmowego konta Expo: raz wykonaj `npx expo login`.
+
 Ograniczenia Expo Go:
 - Rozpoznawanie tekstu na telefonie (ML Kit, etap 4) **nie działa w Expo Go**, bo Expo Go ma tylko
   wbudowane moduły. Zdjęcie składu przetestujemy w zbudowanym APK na Androidzie.
