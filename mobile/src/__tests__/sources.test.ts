@@ -41,6 +41,7 @@ const NUTELLA = {
       salt_100g: 0.1075,
       'saturated-fat_100g': 10.6,
       proteins_100g: 6.3,
+      'energy-kcal_100g': 539,
     },
   },
 };
@@ -88,6 +89,7 @@ describe('parseProduct', () => {
       saturatedFat: 10.6,
       fiber: null, // brak w bazie -> null, a nie 0
       proteins: 6.3,
+      energyKcal: 539,
     });
     expect(p.source.license).toBe('ODbL');
     expect(p.source.productUrl).toBe('https://world.openfoodfacts.org/product/3017624010701');

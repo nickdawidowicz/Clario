@@ -12,6 +12,7 @@ export type Nutriments = {
   saturatedFat: number | null;
   fiber: number | null;
   proteins: number | null;
+  energyKcal: number | null; // kalorie na 100 g (potrzebne do udziału białka w energii)
 };
 
 // Informacja o źródle danych, którą pokazujemy w aplikacji.
@@ -138,6 +139,7 @@ export function parseProduct(db: Database, code: string, data: any): Product {
       saturatedFat: toNumber(n['saturated-fat_100g']),
       fiber: toNumber(n.fiber_100g),
       proteins: toNumber(n.proteins_100g),
+      energyKcal: toNumber(n['energy-kcal_100g']),
     };
   }
 
