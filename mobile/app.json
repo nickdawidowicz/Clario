@@ -43,7 +43,15 @@
       ],
       "expo-sqlite",
       "expo-mlkit-ocr",
-      "./plugins/withReleaseSigning"
+      "./plugins/withReleaseSigning",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ]
     ],
     "scheme": "clario",
     "experiments": {
