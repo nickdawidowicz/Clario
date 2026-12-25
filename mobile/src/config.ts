@@ -3,6 +3,9 @@
 export const APP_NAME = 'Clario';
 export const APP_VERSION = '1.0.0';
 
+// Hasło aplikacji (ekran główny, ustawienia, grafika do sklepu).
+export const TAGLINE = 'Twoja zdrowa baza jedzenia i kosmetyków';
+
 // Kontakt wysyłany w nagłówku User-Agent (Open Food Facts prosi o e-mail lub stronę,
 // żeby mogli się odezwać, gdy aplikacja robi coś złego).
 // Adres projektu (zamiast prywatnego e-maila). Możesz tu wpisać osobny e-mail dla aplikacji.
