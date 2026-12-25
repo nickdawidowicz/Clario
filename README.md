@@ -95,7 +95,7 @@ Wydanie w Google Play: [docs/wydanie-android.md](docs/wydanie-android.md).
 
 ## O projekcie
 
-Clario tworzy nickdawidowicz. Przy pisaniu kodu i dokumentacji korzystam ze wsparcia sztucznej inteligencji.
+Clario tworzy Mikołaj Dawidowicz. Przy pisaniu kodu i dokumentacji korzystam ze wsparcia sztucznej inteligencji.
 Oceny składników nie są generowane przez AI – pochodzą wyłącznie z podanych źródeł (CosIng, EFSA,
 Open Food Facts, Open Beauty Facts), a każdy poziom ostrzeżenia ma źródło.
 
