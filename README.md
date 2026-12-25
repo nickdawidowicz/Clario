@@ -35,7 +35,10 @@ python3 ../tools/check_ingredients.py   # sprawdzenie słownika składników
 3. **Wynik** – ocena 0–100 i kolor, „za co punkty” (dotknij → źródło progu), składniki
    (dotknij → „dlaczego” i źródło), „Popraw skład”, źródło danych i licencja ODbL.
 4. **Historia** – zapisana tylko na telefonie; otwiera wynik także bez internetu.
-5. **Ustawienia i dane** – eksport/import JSON, prywatność, źródła.
+5. **Ustawienia i dane** – moje alergeny, eksport/import JSON, prywatność, źródła.
+
+**Alergeny:** 14 grup z rozporządzenia UE 1169/2011 (zał. II). Wybrane w Ustawieniach pokazują się na wyniku
+jako wyraźne ostrzeżenie (także „może zawierać”). Wykrywanie po słowach w składzie – to pomoc, nie gwarancja.
 
 Brak internetu: produkt zeskanowany wcześniej pokazuje się z pamięci telefonu; skład ze zdjęcia
 lub wpisany ocenia się zawsze offline.
@@ -72,6 +75,14 @@ Ograniczenia Expo Go:
 Instrukcja krok po kroku (narzędzia, klucz podpisu, budowanie APK/AAB, lista do Google Play,
 zamknięty test 12 testerów × 14 dni, formularz „Bezpieczeństwo danych”): **[docs/wydanie-android.md](docs/wydanie-android.md)**.
 Polityka prywatności (do GitHub Pages): [docs/index.md](docs/index.md).
+Teksty i grafiki do sklepu: [docs/google-play/](docs/google-play/).
+
+Szybko (gdy narzędzia są zainstalowane):
+```bash
+cd mobile && npx expo prebuild --platform android
+cd android && ./gradlew assembleRelease   # APK: app/build/outputs/apk/release/app-release.apk
+./gradlew bundleRelease                   # AAB: app/build/outputs/bundle/release/app-release.aab
+```
 
 ## Ocena 0–100 (`mobile/src/scoring.ts`, liczby w `mobile/src/scoring-config.ts`)
 
@@ -135,10 +146,10 @@ docs/                     polityka prywatności, instrukcja wydania
 ## Plan
 
 1. ✅ Pobieranie z obu baz + testy
-2. ✅ Parser, ocena + testy; słownik: ✅ jedzenie (41 wpisów), 🔧 kosmetyki
+2. ✅ Parser, ocena + testy; słownik: ✅ jedzenie (41 wpisów), ✅ kosmetyki (38 wpisów, opinie SCCS)
 3. ✅ Ekran skanera i wyniku – do sprawdzenia na telefonie
 4. ✅ Zdjęcie składu i OCR (ML Kit) + poprawianie tekstu – działa tylko w APK, nie w Expo Go
 5. ✅ Historia (SQLite), eksport/import, brak internetu
-6. 🔧 Podpisany APK i AAB budowane lokalnie, polityka prywatności, materiały do Google Play,
+6. ✅ Podpisany APK i AAB budowane lokalnie, polityka prywatności, materiały do Google Play,
    zamknięty test (min. 12 testerów przez 14 dni)
 7. Wersja iOS
