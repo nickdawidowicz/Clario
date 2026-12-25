@@ -78,7 +78,7 @@ Ograniczenia Expo Go:
 
 Instrukcja krok po kroku (narzędzia, klucz podpisu, budowanie APK/AAB, lista do Google Play,
 zamknięty test 12 testerów × 14 dni, formularz „Bezpieczeństwo danych”): **[docs/wydanie-android.md](docs/wydanie-android.md)**.
-Polityka prywatności (do GitHub Pages): [docs/index.md](docs/index.md).
+Polityka prywatności: <https://nickdawidowicz.github.io/clario-polityka/> (źródło: [docs/index.md](docs/index.md)).
 Teksty i grafiki do sklepu: [docs/google-play/](docs/google-play/).
 
 Szybko (gdy narzędzia są zainstalowane):
