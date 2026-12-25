@@ -1,0 +1,7 @@
+<!-- Znak Clario: lupa z listkiem (białe na przezroczystym), środek w 512,512 -->
+<g xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="460" cy="450" r="190" stroke-width="64"/>
+  <line x1="600" y1="595" x2="760" y2="760" stroke-width="80"/>
+  <path d="M385 520 C 380 420, 450 350, 560 350 C 560 455, 495 525, 385 520 Z" fill="#FFFFFF" stroke-width="0"/>
+  <path d="M400 505 L 500 405" stroke="#2E7D32" stroke-width="16"/>
+</g>

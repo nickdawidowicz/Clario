@@ -15,7 +15,8 @@ import {
   styles,
   useDb,
 } from '../components/ui';
-import { addScan, cacheProduct, getCachedProduct, getCorrection, getScan } from '../storage';
+import { AllergenId, ALLERGENS_SETTING, detectAllergens, parseMyAllergens } from '../allergens';
+import { addScan, cacheProduct, getCachedProduct, getCorrection, getScan, getSetting } from '../storage';
 import { lookupProduct, Product, ProductType } from '../sources';
 
 // Co pokazujemy na ekranie.
@@ -36,6 +37,12 @@ export default function ResultScreen() {
   const db = useDb();
   const [view, setView] = useState<View_>({ kind: 'loading' });
   const saved = useRef(false); // zapis do historii tylko raz
+  const [myAllergens, setMyAllergens] = useState<AllergenId[]>([]);
+
+  // Alergeny wybrane w ustawieniach.
+  useEffect(() => {
+    getSetting(db, ALLERGENS_SETTING).then((v) => setMyAllergens(parseMyAllergens(v)));
+  }, [db]);
 
   // Zapisuje wynik w historii (tylko dla wejścia przez kod).
   const remember = useCallback(
@@ -188,6 +195,9 @@ export default function ResultScreen() {
   const score = analysis.score;
   const typeLabel = analysis.type === 'food' ? 'jedzenie' : 'kosmetyk';
   const code = product?.code ?? params.code;
+  const allergenHits = detectAllergens(analysis.ingredientsText);
+  const myHits = allergenHits.filter((h) => myAllergens.includes(h.id));
+  const otherHits = allergenHits.filter((h) => !myAllergens.includes(h.id));
 
   return (
     <ScrollView contentContainerStyle={styles.screen}>
@@ -208,6 +218,19 @@ export default function ResultScreen() {
           </Text>
         </View>
       </View>
+
+      {myHits.length > 0 && (
+        <View style={[styles.card, { backgroundColor: '#ffebee', borderWidth: 2, borderColor: COLORS.avoid }]}>
+          <Text style={{ fontWeight: 'bold', color: COLORS.avoid, fontSize: 17 }}>⚠️ Twoje alergeny w składzie</Text>
+          {myHits.map((h) => (
+            <Text key={h.id} style={{ marginTop: 4 }}>
+              • {h.name}
+              {h.tracesOnly ? ' – może zawierać (śladowe ilości)' : ''}: {h.words.join(', ')}
+            </Text>
+          ))}
+          <Text style={[styles.muted, { marginTop: 6 }]}>Wykrywamy po słowach w składzie – zawsze sprawdź etykietę.</Text>
+        </View>
+      )}
 
       {score.status === 'scored' && score.partial && (
         <Text style={[styles.card, { color: COLORS.text }]}>
@@ -243,6 +266,19 @@ export default function ResultScreen() {
           {analysis.ingredients.map((ing, i) => (
             <IngredientRow key={i} ingredient={ing} />
           ))}
+        </>
+      )}
+
+      {otherHits.length > 0 && (
+        <>
+          <Text style={styles.h2}>Alergeny w składzie</Text>
+          <Text>
+            {otherHits.map((h) => (h.tracesOnly ? `${h.name} (może zawierać)` : h.name)).join(' · ')}
+          </Text>
+          <Text style={styles.muted}>
+            Wybierz swoje alergeny w Ustawieniach, aby dostawać wyraźne ostrzeżenie. Lista alergenów: rozporządzenie UE
+            1169/2011, zał. II.
+          </Text>
         </>
       )}
 

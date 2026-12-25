@@ -3,15 +3,29 @@
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
-import { useState } from 'react';
-import { Alert, Linking, ScrollView, Text } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { AllergenId, ALLERGENS, ALLERGENS_SETTING, parseMyAllergens } from '../allergens';
 import { exportData, importData, ImportMode, validateImport } from '../backup';
 import { Button, COLORS, Disclaimer, styles, useDb } from '../components/ui';
 import { APP_VERSION } from '../config';
+import { getSetting, setSetting } from '../storage';
 
 export default function SettingsScreen() {
   const db = useDb();
   const [status, setStatus] = useState<string | null>(null);
+  const [mine, setMine] = useState<AllergenId[]>([]);
+
+  useEffect(() => {
+    getSetting(db, ALLERGENS_SETTING).then((v) => setMine(parseMyAllergens(v)));
+  }, [db]);
+
+  // Włącza / wyłącza alergen i od razu zapisuje wybór.
+  async function toggleAllergen(id: AllergenId) {
+    const next = mine.includes(id) ? mine.filter((x) => x !== id) : [...mine, id];
+    setMine(next);
+    await setSetting(db, ALLERGENS_SETTING, JSON.stringify(next));
+  }
 
   // Zapisuje wszystkie dane do pliku JSON i otwiera okno „Udostępnij / Zapisz”.
   async function doExport() {
@@ -78,6 +92,38 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.screen}>
+      <Text style={styles.h2}>Moje alergeny</Text>
+      <Text style={styles.muted}>
+        Zaznacz, na co uważasz – wynik pokaże wyraźne ostrzeżenie. Wykrywamy po słowach w składzie, więc zawsze czytaj
+        etykietę.
+      </Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+        {ALLERGENS.map((a) => {
+          const on = mine.includes(a.id);
+          return (
+            <Pressable
+              key={a.id}
+              onPress={() => toggleAllergen(a.id)}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: on }}
+              style={{
+                paddingVertical: 8,
+                paddingHorizontal: 12,
+                borderRadius: 18,
+                borderWidth: 2,
+                borderColor: on ? COLORS.avoid : COLORS.border,
+                backgroundColor: on ? '#ffebee' : '#fff',
+              }}
+            >
+              <Text style={{ fontWeight: on ? 'bold' : 'normal' }}>
+                {on ? '✓ ' : ''}
+                {a.name.split(' (')[0]}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
       <Text style={styles.h2}>Twoje dane</Text>
       <Text>
         Historia, poprawione składy i ustawienia są zapisane tylko na tym telefonie. Nie ma kont ani chmury, a kopia
