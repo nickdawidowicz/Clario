@@ -4,6 +4,19 @@ Darmowa aplikacja na Androida (później iOS): skanuje kod kreskowy albo zdjęci
 i ocenia produkt. Wszystko działa na telefonie – bez serwera, kont i reklam.
 Do internetu wychodzi tylko kod kreskowy (do Open Food Facts i Open Beauty Facts).
 
+## Pobierz APK (Android)
+
+**[⬇️ Pobierz Clario.apk](https://github.com/nickdawidowicz/Clario/releases/latest/download/Clario.apk)**
+– najnowsza wersja, prosto z tego repozytorium
+([wszystkie wersje i lista zmian](https://github.com/nickdawidowicz/Clario/releases)).
+
+1. Otwórz link na telefonie z Androidem (8.0 lub nowszym) i pobierz plik.
+2. Otwórz pobrany `Clario.apk` i zezwól na instalację z tego źródła (Android zapyta przy pierwszej instalacji).
+3. Gotowe. Nowszą wersję instalujesz tak samo – historia zostaje.
+
+Przed przejściem z pliku APK na wersję z Google Play zrób w aplikacji **Ustawienia → Eksportuj dane**
+(wersja ze sklepu może wymagać odinstalowania tej z pliku).
+
 Polityka prywatności: <https://nickdawidowicz.github.io/clario-polityka/>
 
 Dane produktów: © współtwórcy [Open Food Facts](https://world.openfoodfacts.org) i
@@ -80,6 +93,19 @@ Ograniczenia Expo Go:
 
 Instrukcja krok po kroku (narzędzia, klucz podpisu, budowanie APK/AAB, lista do Google Play,
 zamknięty test 12 testerów × 14 dni, formularz „Bezpieczeństwo danych”): **[docs/wydanie-android.md](docs/wydanie-android.md)**.
+## Pobierz APK (Android)
+
+**[⬇️ Pobierz Clario.apk](https://github.com/nickdawidowicz/Clario/releases/latest/download/Clario.apk)**
+– najnowsza wersja, prosto z tego repozytorium
+([wszystkie wersje i lista zmian](https://github.com/nickdawidowicz/Clario/releases)).
+
+1. Otwórz link na telefonie z Androidem (8.0 lub nowszym) i pobierz plik.
+2. Otwórz pobrany `Clario.apk` i zezwól na instalację z tego źródła (Android zapyta przy pierwszej instalacji).
+3. Gotowe. Nowszą wersję instalujesz tak samo – historia zostaje.
+
+Przed przejściem z pliku APK na wersję z Google Play zrób w aplikacji **Ustawienia → Eksportuj dane**
+(wersja ze sklepu może wymagać odinstalowania tej z pliku).
+
 Polityka prywatności: <https://nickdawidowicz.github.io/clario-polityka/> (źródło: [docs/index.md](docs/index.md)).
 Teksty i grafiki do sklepu: [docs/google-play/](docs/google-play/).
 

@@ -97,3 +97,14 @@ Sprawdź przed wysłaniem aktualną treść <https://developers.google.com/ml-ki
 Wersja z Google Play może być podpisana innym kluczem niż Twój APK – wtedy Android nie zainstaluje
 jej „na” starą wersję. **Przed odinstalowaniem APK: Ustawienia → Eksportuj dane**, potem po instalacji
 ze sklepu: **Importuj dane**.
+
+## Publikacja APK w repozytorium (GitHub Releases)
+
+Plik APK nie trafia do kodu – dołącza się go do wydania:
+
+```bash
+gh release create v1.2.0 Clario.apk --title "Clario 1.2.0" --notes "Co nowego…"
+```
+
+Plik musi się nazywać `Clario.apk`, wtedy link z README
+(`…/releases/latest/download/Clario.apk`) zawsze prowadzi do najnowszej wersji.
