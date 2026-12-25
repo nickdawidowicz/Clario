@@ -14,15 +14,32 @@ import {
   ScoreItemRow,
   styles,
   useDb,
+  WarningsCard,
 } from '../components/ui';
 import { AllergenId, ALLERGENS_SETTING, detectAllergens, parseMyAllergens } from '../allergens';
-import { addScan, cacheProduct, getCachedProduct, getCorrection, getScan, getSetting } from '../storage';
-import { lookupProduct, Product, ProductType } from '../sources';
+import {
+  addScan,
+  cacheProduct,
+  getCachedProduct,
+  getCorrection,
+  getScan,
+  getSetting,
+  getUserNutriments,
+} from '../storage';
+import { lookupProduct, Nutriments, Product, ProductType } from '../sources';
 
 // Co pokazujemy na ekranie.
 type View_ =
   | { kind: 'loading' }
-  | { kind: 'result'; product: Product | null; analysis: Analysis; name: string | null; offlineDate?: string }
+  | {
+      kind: 'result';
+      product: Product | null;
+      analysis: Analysis;
+      name: string | null;
+      offlineDate?: string;
+      nutriments: Nutriments | null; // wpisane przez użytkownika
+      uid?: string;
+    }
   | { kind: 'not_found'; code: string }
   | { kind: 'error'; code: string; message: string }
   | { kind: 'message'; text: string };
@@ -67,21 +84,23 @@ export default function ResultScreen() {
       const scan = await getScan(db, params.uid);
       if (!scan) return setView({ kind: 'message', text: 'Nie znaleziono tego wpisu w historii.' });
       const product: Product | null = scan.product_json ? JSON.parse(scan.product_json) : null;
+      const nutriments = await getUserNutriments(db, { code: scan.code, uid: scan.uid });
       const analysis = product
-        ? analyzeProduct(product, scan.ingredients_text !== product.ingredientsText ? scan.ingredients_text : null)
-        : analyzeText(scan.ingredients_text ?? '', scan.type);
-      return setView({ kind: 'result', product, analysis, name: scan.name });
+        ? analyzeProduct(product, scan.ingredients_text !== product.ingredientsText ? scan.ingredients_text : null, nutriments)
+        : analyzeText(scan.ingredients_text ?? '', scan.type, nutriments);
+      return setView({ kind: 'result', product, analysis, name: scan.name, nutriments, uid: scan.uid });
     }
 
     // --- Kod kreskowy ---
     const code = params.code ?? '';
     const correction = await getCorrection(db, code);
+    const nutriments = await getUserNutriments(db, { code });
     const result = await lookupProduct(code);
 
     if (result.status === 'found') {
       await cacheProduct(db, result.product);
-      const analysis = analyzeProduct(result.product, correction?.text);
-      setView({ kind: 'result', product: result.product, analysis, name: result.product.name });
+      const analysis = analyzeProduct(result.product, correction?.text, nutriments);
+      setView({ kind: 'result', product: result.product, analysis, name: result.product.name, nutriments });
       await remember(code, result.product, analysis, result.product.name);
       return;
     }
@@ -94,14 +113,21 @@ export default function ResultScreen() {
       // Brak internetu: spróbuj pamięci podręcznej.
       const cached = await getCachedProduct(db, code);
       if (cached) {
-        const analysis = analyzeProduct(cached.product, correction?.text);
-        setView({ kind: 'result', product: cached.product, analysis, name: cached.product.name, offlineDate: cached.fetchedAt });
+        const analysis = analyzeProduct(cached.product, correction?.text, nutriments);
+        setView({
+          kind: 'result',
+          product: cached.product,
+          analysis,
+          name: cached.product.name,
+          offlineDate: cached.fetchedAt,
+          nutriments,
+        });
         await remember(code, cached.product, analysis, cached.product.name);
         return;
       }
       if (correction) {
-        const analysis = analyzeText(correction.text, correction.type);
-        setView({ kind: 'result', product: null, analysis, name: null });
+        const analysis = analyzeText(correction.text, correction.type, nutriments);
+        setView({ kind: 'result', product: null, analysis, name: null, nutriments });
         return;
       }
       return setView({ kind: 'error', code, message: result.message });
@@ -109,8 +135,8 @@ export default function ResultScreen() {
 
     // Nie ma w bazach – ale może użytkownik wpisał już skład dla tego kodu.
     if (correction) {
-      const analysis = analyzeText(correction.text, correction.type);
-      setView({ kind: 'result', product: null, analysis, name: null });
+      const analysis = analyzeText(correction.text, correction.type, nutriments);
+      setView({ kind: 'result', product: null, analysis, name: null, nutriments });
       await remember(code, null, analysis, null);
       return;
     }
@@ -130,11 +156,18 @@ export default function ResultScreen() {
   }
 
   // Przejście do ekranu poprawiania / wpisywania składu.
-  function editText(opts: { code?: string; type?: ProductType; text?: string | null; photo?: boolean }) {
+  function editText(opts: {
+    code?: string;
+    type?: ProductType;
+    text?: string | null;
+    photo?: boolean;
+    nutriments?: Nutriments | null;
+  }) {
     router.push({
       pathname: '/text',
       params: {
         ...(opts.code ? { code: opts.code } : {}),
+        ...(opts.nutriments ? { n: JSON.stringify(opts.nutriments) } : {}),
         ...(opts.type ? { type: opts.type } : {}),
         ...(opts.text ? { text: opts.text } : {}),
         ...(opts.photo ? { photo: '1' } : {}),
@@ -191,8 +224,10 @@ export default function ResultScreen() {
   }
 
   // --- Wynik ---
-  const { product, analysis, name, offlineDate } = view;
+  const { product, analysis, name, offlineDate, nutriments } = view;
   const score = analysis.score;
+  const noNutrition =
+    analysis.type === 'food' && (score.status === 'insufficient' || (score.status === 'scored' && score.partial));
   const typeLabel = analysis.type === 'food' ? 'jedzenie' : 'kosmetyk';
   const code = product?.code ?? params.code;
   const allergenHits = detectAllergens(analysis.ingredientsText);
@@ -232,15 +267,31 @@ export default function ResultScreen() {
         </View>
       )}
 
+      <WarningsCard ingredients={analysis.ingredients} />
+
       {score.status === 'scored' && score.partial && (
         <Text style={[styles.card, { color: COLORS.text }]}>
           Ocena częściowa – tylko na podstawie składników
-          {analysis.type === 'food' ? ' (brak wartości odżywczych)' : ''}. Rozpoznano {score.knownCount} z{' '}
+          {analysis.type === 'food' ? ' (brak wartości odżywczych)' : ''}. Ocenę ma {score.knownCount} z{' '}
           {score.totalCount} składników.
         </Text>
       )}
       {score.status === 'insufficient' && <Text style={[styles.card, { color: COLORS.text }]}>{score.reason}</Text>}
+      {noNutrition && (
+        <Button
+          title="🧮  Wpisz wartości odżywcze"
+          onPress={() => editText({ code, type: analysis.type, text: analysis.ingredientsText, nutriments })}
+        />
+      )}
+      {analysis.ingredients.length > 0 && (
+        <Text style={[styles.muted, { marginTop: 8 }]}>
+          Rozpoznano {score.recognizedCount} z {score.totalCount} składników.
+        </Text>
+      )}
       {analysis.usedCorrection && <Text style={[styles.muted, { marginTop: 8 }]}>Użyto składu poprawionego przez Ciebie.</Text>}
+      {analysis.userNutriments && (
+        <Text style={[styles.muted, { marginTop: 4 }]}>Użyto wartości odżywczych wpisanych przez Ciebie.</Text>
+      )}
 
       {score.status === 'scored' && (
         <>
@@ -250,7 +301,7 @@ export default function ResultScreen() {
           ) : (
             score.items.map((item, i) => <ScoreItemRow key={i} item={item} />)
           )}
-          <Text style={[styles.muted, { marginTop: 4 }]}>Dotknij pozycji, aby zobaczyć źródło.</Text>
+          <Text style={[styles.muted, { marginTop: 4 }]}>Dotknij pozycji, aby zobaczyć wyjaśnienie i źródło.</Text>
         </>
       )}
 
@@ -262,7 +313,7 @@ export default function ResultScreen() {
         </>
       ) : (
         <>
-          <Text style={styles.muted}>Dotknij składnika, aby zobaczyć „dlaczego” i źródło.</Text>
+          <Text style={styles.muted}>Dotknij składnika, aby zobaczyć pełne wyjaśnienie i źródło.</Text>
           {analysis.ingredients.map((ing, i) => (
             <IngredientRow key={i} ingredient={ing} />
           ))}
@@ -285,7 +336,7 @@ export default function ResultScreen() {
       <Button
         title="✏️  Popraw skład"
         kind="secondary"
-        onPress={() => editText({ code, type: analysis.type, text: analysis.ingredientsText })}
+        onPress={() => editText({ code, type: analysis.type, text: analysis.ingredientsText, nutriments })}
       />
 
       {product && (

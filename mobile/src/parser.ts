@@ -4,15 +4,52 @@
 //   "Składniki: cukier, olej palmowy 20%, emulgator (lecytyny sojowe), E 330."
 //   -> ["cukier", "olej palmowy", "emulgator", "lecytyny sojowe", "E 330"]
 
-import { Dictionary, findEntry, IngredientEntry } from './ingredients';
+import { Dictionary, IngredientEntry, matchIngredient } from './ingredients';
 
 export type ParsedIngredient = {
   text: string; // nazwa tak, jak na etykiecie (po oczyszczeniu)
   entry: IngredientEntry | null; // null = brak w słowniku -> „brak oceny”
+  fuzzy?: boolean; // true = rozpoznane mimo literówki (np. błąd OCR) – warto sprawdzić
+  fromDatabase?: boolean; // true = dodatek wykryty przez Open Food Facts, a nie w tekście składu
 };
 
 // Słowa na początku składu, które nie są składnikami.
-const PREFIX = /^\s*(sk[łl]adniki|sk[łl]ad|ingredients?|ingr[ée]dients|zutaten|inci)\s*[:.\-]?\s*/i;
+const PREFIX = /^\s*(sk[łlt]adniki|sk[łlt]ad|ingredients?|ingr[ée]dients|zutaten|inci)\s*[:.\-]?\s*/i;
+
+// „Składniki:” w środku tekstu (np. zdjęcie z nazwą produktu nad składem). Wymagamy dwukropka.
+// Najpierw szukamy polskiego słowa, dopiero potem angielskiego (etykiety bywają wielojęzyczne).
+const START_PL = /sk[łlt]ad(niki)?\s*(\([^)]{0,30}\))?\s*:/i;
+const START_OTHER = /(ingredients?|ingr[ée]dients|inci)\s*(\([^)]{0,30}\))?\s*:/i;
+
+// Miejsca, w których skład się kończy: wartości odżywcze, przechowywanie, skład w innym języku itd.
+const END = new RegExp(
+  [
+    'warto[śs][ćc] od[żz]ywcz', 'warto[śs]ci od[żz]ywcz', 'informacja o warto', 'nutrition', 'n[äa]hrwert',
+    'przechowywa[ćc]', 'przechowywanie', 'najlepiej spo[żz]y[ćc]', 'nale[żz]y spo[żz]y[ćc]', 'data minimalnej',
+    'masa netto', 'zawarto[śs][ćc] netto', 'producent:', 'wyprodukowano', 'dystrybutor', 'importer',
+    'spos[óo]b u[żz]ycia', 'spos[óo]b przygotowania', 'ostrze[żz]eni', 'termin przydatno',
+    'kraj pochodzenia', 'nr partii', 'made in', 'zutaten', 'sl[oa]žen[íi]', 'zlo[žz]enie', '[öo]sszetev',
+    'sudedamosios', 'sastāvdaļas', 'koostis', 'ingredien[tț]e', 'skladi[šs]t',
+    'ingredients?\\s*:', 'sk[łlt]adniki\\s*:',
+    '\\b(de|en|cz|sk|hu|lt|lv|ro|ua|gb|fr|it|es|nl)\\s*[:/]\\s',
+  ].join('|'),
+  'i',
+);
+
+// Wycina z tekstu (np. całego zdjęcia etykiety) sam skład.
+// Jeśli nie ma słowa „Składniki:”, bierzemy tekst od początku.
+export function extractIngredientsSection(rawText: string): string {
+  let text = rawText.replace(/-\s*\n\s*/g, ''); // "kon-\nserwant" -> "konserwant"
+  const start = text.match(START_PL) ?? text.match(START_OTHER);
+  if (start && start.index !== undefined) {
+    text = text.slice(start.index + start[0].length);
+  } else {
+    text = text.replace(PREFIX, '');
+  }
+  const end = text.search(END);
+  if (end > 0) text = text.slice(0, end);
+  return text.trim();
+}
 
 // Nazwy grup dodatków, które same nie są składnikami (porównujemy bez polskich znaków).
 const CATEGORIES = [
@@ -42,10 +79,13 @@ export function splitTopLevel(text: string): string[] {
   const parts: string[] = [];
   let depth = 0;
   let current = '';
-  for (const char of text) {
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
     if (char === '(' || char === '[') depth++;
     if ((char === ')' || char === ']') && depth > 0) depth--;
-    if ((char === ',' || char === ';' || char === '•' || char === '\n') && depth === 0) {
+    // Kropka dzieli tylko, gdy po niej jest spacja (nie „2.5” i nie „E 330.”) – np. „…kakao. Emulgator…”.
+    const isDot = char === '.' && /\s/.test(text[i + 1] ?? '') && !/\d/.test(text[i - 1] ?? '');
+    if ((char === ',' || char === ';' || char === '•' || char === '\n' || char === '·' || isDot) && depth === 0) {
       parts.push(current);
       current = '';
     } else {
@@ -60,7 +100,7 @@ export function splitTopLevel(text: string): string[] {
 function clean(part: string): string {
   return part
     .replace(/\d+([.,]\d+)?\s*%/g, '') // "20%" / "2,5 %"
-    .replace(/[*†‡]/g, '')
+    .replace(/[*†‡_]/g, '') // gwiazdki i podkreślenia (Open Food Facts tak zaznacza alergeny)
     .replace(/\s+/g, ' ')
     .replace(/^[\s.:\-–]+|[\s.:\-–]+$/g, '')
     .trim();
@@ -68,10 +108,9 @@ function clean(part: string): string {
 
 // Zamienia tekst składu na listę nazw składników (bez oceniania).
 export function splitIngredients(rawText: string): string[] {
-  // Łączymy słowa przeniesione do nowej linii ("kon-\nserwant" -> "konserwant").
-  let text = rawText.replace(/-\s*\n\s*/g, '').replace(PREFIX, '');
-  // Typowe zakończenia, po których nie ma już składników.
-  text = text.split(/\b(mo[żz]e zawiera[ćc]|may contain|przechowywa[ćc]|najlepiej spo[żz]y[ćc])/i)[0];
+  let text = extractIngredientsSection(rawText);
+  // „Może zawierać …” to śladowe ilości (alergeny sprawdzamy osobno), nie składniki.
+  text = text.split(/\b(mo[żz]e zawiera[ćc]|mo[żz]e zawiera[ćc] [śs]ladowe|may contain)/i)[0];
 
   const result: string[] = [];
   for (const part of splitTopLevel(text)) {
@@ -97,5 +136,8 @@ export function splitIngredients(rawText: string): string[] {
 
 // Dzieli skład i dla każdego składnika szuka wpisu w słowniku.
 export function parseIngredients(rawText: string, dict: Dictionary): ParsedIngredient[] {
-  return splitIngredients(rawText).map((text) => ({ text, entry: findEntry(text, dict) }));
+  return splitIngredients(rawText).map((text) => {
+    const match = matchIngredient(text, dict);
+    return match ? { text, entry: match.entry, fuzzy: match.fuzzy || undefined } : { text, entry: null };
+  });
 }

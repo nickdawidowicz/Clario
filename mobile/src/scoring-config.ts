@@ -18,6 +18,7 @@ export const SCORING = {
 
   // Żywność ultraprzetworzona (NOVA 4, klasyfikacja z Open Food Facts).
   nova4Points: 15,
+  novaSource: 'https://world.openfoodfacts.org/nova',
 
   // Plusy. Progi jak w oświadczeniach żywieniowych UE (rozporządzenie 1924/2006, załącznik):
   // błonnik: „źródło” >= 3 g/100 g, „wysoka zawartość” >= 6 g/100 g;
@@ -28,7 +29,8 @@ export const SCORING = {
   maxBonus: 10,
 
   // ---------- Składniki ze słownika (jedzenie i kosmetyki) ----------
-  ingredientPoints: { ok: 0, limit: 5, avoid: 15 },
+  // note = „uwaga” (np. ograniczenie w prawie UE, ryzyko tylko przy dużym spożyciu).
+  ingredientPoints: { ok: 0, note: 2, limit: 5, avoid: 15 },
   // Najwięcej punktów, jakie można odjąć łącznie za składniki.
   maxIngredientPenalty: 50,
 

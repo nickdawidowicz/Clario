@@ -3,7 +3,7 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, COLORS, Disclaimer, styles } from '../components/ui';
 import { TAGLINE } from '../config';
 import { normalizeBarcode } from '../sources';
@@ -13,6 +13,7 @@ export default function ScannerScreen() {
   const [active, setActive] = useState(false); // aparat działa tylko, gdy ekran jest widoczny
   const [code, setCode] = useState('');
   const [codeError, setCodeError] = useState<string | null>(null);
+  const [torch, setTorch] = useState(false); // latarka (przy słabym świetle)
   const busy = useRef(false); // chroni przed wielokrotnym odczytem tego samego kodu
 
   // Po powrocie na ten ekran: włącz aparat i pozwól skanować ponownie.
@@ -20,7 +21,10 @@ export default function ScannerScreen() {
     useCallback(() => {
       busy.current = false;
       setActive(true);
-      return () => setActive(false);
+      return () => {
+        setActive(false);
+        setTorch(false);
+      };
     }, []),
   );
 
@@ -50,6 +54,7 @@ export default function ScannerScreen() {
           <CameraView
             style={StyleSheet.absoluteFill}
             facing="back"
+            enableTorch={torch}
             barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e'] }}
             onBarcodeScanned={({ data }) => {
               if (!busy.current && normalizeBarcode(data)) openResult(data);
@@ -57,8 +62,20 @@ export default function ScannerScreen() {
           />
         ) : null}
         {permission?.granted && <View style={local.frame} pointerEvents="none" />}
+        {permission?.granted && (
+          <Pressable
+            onPress={() => setTorch(!torch)}
+            style={local.torch}
+            accessibilityRole="button"
+            accessibilityLabel={torch ? 'Wyłącz latarkę' : 'Włącz latarkę'}
+          >
+            <Text style={{ color: '#fff', fontWeight: 'bold' }}>{torch ? '🔦 Wyłącz' : '🔦 Latarka'}</Text>
+          </Pressable>
+        )}
       </View>
-      <Text style={[styles.muted, { textAlign: 'center', marginTop: 6 }]}>Skieruj aparat na kod kreskowy produktu</Text>
+      <Text style={[styles.muted, { textAlign: 'center', marginTop: 6 }]}>
+        Skieruj aparat na kod kreskowy z odległości ok. 15 cm. Przy słabym świetle włącz latarkę.
+      </Text>
 
       <Text style={styles.h2}>Albo wpisz kod</Text>
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
@@ -105,6 +122,15 @@ const local = StyleSheet.create({
   },
   center: { padding: 16, alignItems: 'stretch', width: '100%' },
   cameraText: { color: '#fff', textAlign: 'center', fontSize: 16 },
+  torch: {
+    position: 'absolute',
+    right: 10,
+    bottom: 10,
+    backgroundColor: 'rgba(0,0,0,0.55)',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 18,
+  },
   frame: {
     position: 'absolute',
     width: '80%',

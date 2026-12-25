@@ -11,6 +11,7 @@ export type ScoreItem = {
   detail: string;
   points: number; // ujemne = odjęte, dodatnie = dodane
   sourceUrl?: string;
+  why?: string; // wyjaśnienie (pokazywane po dotknięciu)
 };
 
 export type ScoreResult =
@@ -21,13 +22,15 @@ export type ScoreResult =
       colorLabel: string;
       partial: boolean; // true = ocena tylko na podstawie składników
       items: ScoreItem[];
-      knownCount: number;
+      knownCount: number; // składniki z oceną
+      recognizedCount: number; // składniki rozpoznane (z oceną albo bez)
       totalCount: number;
     }
   | {
       status: 'insufficient'; // „za mało danych”
       reason: string;
       knownCount: number;
+      recognizedCount: number;
       totalCount: number;
     };
 
@@ -53,6 +56,14 @@ function hasNutrition(n: Nutriments | null | undefined): n is Nutriments {
   return !!n && n.sugars !== null && n.salt !== null && n.saturatedFat !== null;
 }
 
+function nutrientWhy(rule: { label: string; medium: number; high: number }): string {
+  return (
+    `${rule.label}: według brytyjskich wytycznych znakowania żywności (FSA) powyżej ${fmt(rule.medium)} g na 100 g ` +
+    `to „średnio”, a powyżej ${fmt(rule.high)} g – „dużo”. Nadmiar zwiększa ryzyko chorób serca, nadciśnienia ` +
+    'lub otyłości, dlatego warto wybierać produkty z mniejszą ilością.'
+  );
+}
+
 // Punkty za cukier, sól i tłuszcze nasycone.
 function nutrientItems(n: Nutriments): ScoreItem[] {
   const items: ScoreItem[] = [];
@@ -66,6 +77,7 @@ function nutrientItems(n: Nutriments): ScoreItem[] {
         detail: `dużo: ${fmt(value)} g/100 g (więcej niż ${fmt(rule.high)} g)`,
         points: -rule.highPoints,
         sourceUrl: SCORING.nutrientsSource,
+        why: nutrientWhy(rule),
       });
     } else if (value > rule.medium) {
       items.push({
@@ -73,6 +85,7 @@ function nutrientItems(n: Nutriments): ScoreItem[] {
         detail: `średnio: ${fmt(value)} g/100 g (więcej niż ${fmt(rule.medium)} g)`,
         points: -rule.mediumPoints,
         sourceUrl: SCORING.nutrientsSource,
+        why: nutrientWhy(rule),
       });
     }
   }
@@ -118,6 +131,8 @@ function bonusItems(n: Nutriments): ScoreItem[] {
   return items.filter((item) => item.points > 0);
 }
 
+const LEVEL_DETAIL = { ok: 'bez zastrzeżeń', note: 'uwaga', limit: 'ograniczać', avoid: 'lepiej unikać' } as const;
+
 // Punkty za składniki ze słownika (każdy wpis liczony raz).
 function ingredientItems(ingredients: ParsedIngredient[]): ScoreItem[] {
   const items: ScoreItem[] = [];
@@ -125,7 +140,7 @@ function ingredientItems(ingredients: ParsedIngredient[]): ScoreItem[] {
   let total = 0;
 
   for (const { entry } of ingredients) {
-    if (!entry || seen.has(entry.name)) continue;
+    if (!entry || entry.level === null || seen.has(entry.name)) continue;
     seen.add(entry.name);
     const points = SCORING.ingredientPoints[entry.level];
     if (points === 0) continue;
@@ -135,9 +150,10 @@ function ingredientItems(ingredients: ParsedIngredient[]): ScoreItem[] {
     total += used;
     items.push({
       label: entry.name,
-      detail: entry.level === 'avoid' ? 'lepiej unikać' : 'ograniczać',
+      detail: LEVEL_DETAIL[entry.level],
       points: -used,
-      sourceUrl: entry.source_url,
+      sourceUrl: entry.source_url ?? undefined,
+      why: entry.reason,
     });
   }
   return items;
@@ -145,8 +161,9 @@ function ingredientItems(ingredients: ParsedIngredient[]): ScoreItem[] {
 
 export function scoreProduct(input: ScoreInput): ScoreResult {
   const totalCount = input.ingredients.length;
-  const knownCount = input.ingredients.filter((i) => i.entry !== null).length;
-  const counts = { knownCount, totalCount };
+  const knownCount = input.ingredients.filter((i) => i.entry !== null && i.entry.level !== null).length;
+  const recognizedCount = input.ingredients.filter((i) => i.entry !== null).length;
+  const counts = { knownCount, recognizedCount, totalCount };
 
   let items: ScoreItem[];
   let partial: boolean;
@@ -159,6 +176,10 @@ export function scoreProduct(input: ScoreInput): ScoreResult {
         label: 'Żywność ultraprzetworzona',
         detail: 'grupa NOVA 4 (dane z Open Food Facts)',
         points: -SCORING.nova4Points,
+        sourceUrl: SCORING.novaSource,
+        why:
+          'Open Food Facts zaliczył produkt do grupy 4 klasyfikacji NOVA: produkty ultraprzetworzone, robione ' +
+          'głównie z przetworzonych składników i dodatków (np. aromatów, emulgatorów, słodzików).',
       });
     }
     items.push(...ingredientItems(input.ingredients));
@@ -173,8 +194,10 @@ export function scoreProduct(input: ScoreInput): ScoreResult {
       return {
         status: 'insufficient',
         reason:
-          `Rozpoznano tylko ${knownCount} z ${totalCount} składników. ` +
-          'To za mało, żeby uczciwie ocenić produkt.',
+          `Ocenę ma tylko ${knownCount} z ${totalCount} składników. To za mało, żeby uczciwie ocenić produkt.` +
+          (input.type === 'food'
+            ? ' Jedzenie oceniamy głównie po wartościach odżywczych – wpisz je (cukry, sól, tłuszcze nasycone z tabeli na opakowaniu), a dostaniesz pełną ocenę.'
+            : ''),
         ...counts,
       };
     }
