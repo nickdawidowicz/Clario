@@ -6,11 +6,11 @@ Clario – skład produktów
 
 ## Krótki opis (do 80 znaków)
 
-Zeskanuj kod lub zdjęcie składu i zrozum, co jesz i czym się smarujesz.
+Twoja zdrowa baza jedzenia i kosmetyków – skanuj kod lub zdjęcie składu.
 
 ## Pełny opis (do 4000 znaków)
 
-Clario pomaga zrozumieć skład jedzenia i kosmetyków – prosto, po polsku i za darmo.
+Clario – Twoja zdrowa baza jedzenia i kosmetyków. Pomaga zrozumieć skład – prosto, po polsku i za darmo.
 
 📷 SKANUJ
 • Zeskanuj kod kreskowy – aplikacja sprawdzi produkt w otwartych bazach Open Food Facts i Open Beauty Facts.

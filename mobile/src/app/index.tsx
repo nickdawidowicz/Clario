@@ -5,6 +5,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, COLORS, Disclaimer, styles } from '../components/ui';
+import { TAGLINE } from '../config';
 import { normalizeBarcode } from '../sources';
 
 export default function ScannerScreen() {
@@ -36,6 +37,7 @@ export default function ScannerScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
+      <Text style={local.tagline}>{TAGLINE}</Text>
       <View style={local.cameraBox}>
         {!permission ? (
           <Text style={local.cameraText}>Sprawdzam dostęp do aparatu…</Text>
@@ -92,6 +94,7 @@ export default function ScannerScreen() {
 }
 
 const local = StyleSheet.create({
+  tagline: { fontSize: 17, fontWeight: 'bold', color: COLORS.green, textAlign: 'center', marginBottom: 12 },
   cameraBox: {
     height: 260,
     borderRadius: 12,

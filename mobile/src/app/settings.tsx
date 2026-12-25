@@ -8,7 +8,7 @@ import { Alert, Linking, Pressable, ScrollView, Text, View } from 'react-native'
 import { AllergenId, ALLERGENS, ALLERGENS_SETTING, parseMyAllergens } from '../allergens';
 import { exportData, importData, ImportMode, validateImport } from '../backup';
 import { Button, COLORS, Disclaimer, styles, useDb } from '../components/ui';
-import { APP_VERSION } from '../config';
+import { APP_VERSION, TAGLINE } from '../config';
 import { getSetting, setSetting } from '../storage';
 
 export default function SettingsScreen() {
@@ -155,7 +155,9 @@ export default function SettingsScreen() {
         1924/2006.
       </Text>
 
-      <Text style={[styles.muted, { marginTop: 20 }]}>Clario {APP_VERSION}</Text>
+      <Text style={[styles.muted, { marginTop: 20 }]}>
+        Clario {APP_VERSION} – {TAGLINE.charAt(0).toLowerCase() + TAGLINE.slice(1)}
+      </Text>
       <Disclaimer />
     </ScrollView>
   );
