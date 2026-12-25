@@ -1,1 +1,805 @@
-[]
+[
+  {
+    "name": "Ditlenek tytanu",
+    "aliases": [
+      "E171",
+      "E 171",
+      "E-171",
+      "dwutlenek tytanu",
+      "ditlenek tytanu",
+      "titanium dioxide",
+      "CI 77891"
+    ],
+    "type": "food",
+    "level": "avoid",
+    "reason": "Biały barwnik (np. w cukierkach i polewach). EFSA w 2021 r. uznała, że nie można go już uważać za bezpieczny w żywności, bo nie da się wykluczyć szkodliwego wpływu na DNA. Od 2022 r. jest zakazany w żywności w UE, więc na nowych produktach nie powinien się pojawiać.",
+    "source_url": "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32022R0063",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Tłuszcze częściowo utwardzone (tłuszcze trans)",
+    "aliases": [
+      "tłuszcz częściowo utwardzony",
+      "tłuszcze częściowo utwardzone",
+      "olej częściowo utwardzony",
+      "częściowo uwodorniony olej",
+      "tłuszcz roślinny częściowo utwardzony",
+      "izomery trans kwasów tłuszczowych",
+      "tłuszcze trans",
+      "partially hydrogenated oil",
+      "partially hydrogenated vegetable oil",
+      "trans fat"
+    ],
+    "type": "food",
+    "level": "avoid",
+    "reason": "Powstają przy częściowym utwardzaniu olejów; to główne źródło tłuszczów trans. WHO podaje, że tłuszcze trans zwiększają ryzyko chorób serca i nie przynoszą żadnych korzyści zdrowotnych. WHO zaleca ograniczenie ich ilości do 2 g na 100 g tłuszczu (taki limit obowiązuje też w UE).",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/trans-fat",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Aspartam",
+    "aliases": [
+      "E951",
+      "E 951",
+      "E-951",
+      "aspartam",
+      "aspartame"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Słodzik. EFSA uznała go za bezpieczny dla ogółu ludzi w ilości do 40 mg na kg masy ciała dziennie. Osoby z fenyloketonurią muszą go unikać, bo jest źródłem fenyloalaniny.",
+    "source_url": "https://www.efsa.europa.eu/en/topics/topic/aspartame",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Tartrazyna",
+    "aliases": [
+      "E102",
+      "E 102",
+      "E-102",
+      "tartrazyna",
+      "tartrazine"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Barwnik, przy którym prawo UE wymaga na etykiecie ostrzeżenia: „może mieć szkodliwy wpływ na aktywność i skupienie uwagi u dzieci”. Dorośli zwykle nie mają powodu do obaw, ale u dzieci warto go ograniczać.",
+    "source_url": "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32008R1333",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Żółcień chinolinowa",
+    "aliases": [
+      "E104",
+      "E 104",
+      "E-104",
+      "żółcień chinolinowa",
+      "quinoline yellow"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Barwnik, przy którym prawo UE wymaga na etykiecie ostrzeżenia: „może mieć szkodliwy wpływ na aktywność i skupienie uwagi u dzieci”. Dorośli zwykle nie mają powodu do obaw, ale u dzieci warto go ograniczać.",
+    "source_url": "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32008R1333",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Żółcień pomarańczowa",
+    "aliases": [
+      "E110",
+      "E 110",
+      "E-110",
+      "żółcień pomarańczowa",
+      "żółcień pomarańczowa FCF",
+      "sunset yellow",
+      "sunset yellow FCF"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Barwnik, przy którym prawo UE wymaga na etykiecie ostrzeżenia: „może mieć szkodliwy wpływ na aktywność i skupienie uwagi u dzieci”. Dorośli zwykle nie mają powodu do obaw, ale u dzieci warto go ograniczać.",
+    "source_url": "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32008R1333",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Azorubina (karmoizyna)",
+    "aliases": [
+      "E122",
+      "E 122",
+      "E-122",
+      "azorubina",
+      "karmoizyna",
+      "azorubine",
+      "carmoisine"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Barwnik, przy którym prawo UE wymaga na etykiecie ostrzeżenia: „może mieć szkodliwy wpływ na aktywność i skupienie uwagi u dzieci”. Dorośli zwykle nie mają powodu do obaw, ale u dzieci warto go ograniczać.",
+    "source_url": "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32008R1333",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Pąs 4R (czerwień koszenilowa A)",
+    "aliases": [
+      "E124",
+      "E 124",
+      "E-124",
+      "pąs 4R",
+      "czerwień koszenilowa A",
+      "ponceau 4R",
+      "cochineal red A"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Barwnik, przy którym prawo UE wymaga na etykiecie ostrzeżenia: „może mieć szkodliwy wpływ na aktywność i skupienie uwagi u dzieci”. Dorośli zwykle nie mają powodu do obaw, ale u dzieci warto go ograniczać.",
+    "source_url": "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32008R1333",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Czerwień allura",
+    "aliases": [
+      "E129",
+      "E 129",
+      "E-129",
+      "czerwień allura",
+      "czerwień allura AC",
+      "allura red",
+      "allura red AC"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Barwnik, przy którym prawo UE wymaga na etykiecie ostrzeżenia: „może mieć szkodliwy wpływ na aktywność i skupienie uwagi u dzieci”. Dorośli zwykle nie mają powodu do obaw, ale u dzieci warto go ograniczać.",
+    "source_url": "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32008R1333",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Azotyn sodu",
+    "aliases": [
+      "E250",
+      "E 250",
+      "E-250",
+      "E249",
+      "E 249",
+      "E-249",
+      "azotyn sodu",
+      "azotyn potasu",
+      "sodium nitrite",
+      "potassium nitrite",
+      "peklosól",
+      "sól peklująca"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Konserwant w wędlinach chroniący przed bakteriami jadu kiełbasianego. EFSA uznała, że azotyny z dodatków mieszczą się w bezpiecznych ilościach, poza dziećmi jedzącymi bardzo dużo takich produktów. Wędliny peklowane warto jeść z umiarem.",
+    "source_url": "https://www.efsa.europa.eu/en/press/news/170615",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Azotan potasu",
+    "aliases": [
+      "E252",
+      "E 252",
+      "E-252",
+      "E251",
+      "E 251",
+      "E-251",
+      "azotan potasu",
+      "azotan sodu",
+      "saletra",
+      "potassium nitrate",
+      "sodium nitrate"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Konserwant w wędlinach i serach. EFSA ocenia, że sam dodatek do żywności nie przekracza bezpiecznego poziomu, ale łącznie z azotanami z innych źródeł (np. warzyw, wody) bezpieczny poziom może być przekroczony. Wystarczy umiar w produktach peklowanych.",
+    "source_url": "https://www.efsa.europa.eu/en/press/news/170615",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Glutaminian sodu",
+    "aliases": [
+      "E621",
+      "E 621",
+      "E-621",
+      "glutaminian sodu",
+      "glutaminian monosodowy",
+      "monosodium glutamate",
+      "MSG",
+      "sodium glutamate"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Wzmacniacz smaku (smak „mięsny”, umami) w zupkach, przyprawach i chipsach. EFSA ustaliła bezpieczną dawkę 30 mg na kg masy ciała dziennie i oceniła, że osoby jedzące dużo takich produktów, zwłaszcza dzieci, mogą ją przekraczać. Wystarczy nie jeść ich codziennie.",
+    "source_url": "https://www.efsa.europa.eu/en/press/news/170712",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Fosforany",
+    "aliases": [
+      "E338",
+      "E 338",
+      "E-338",
+      "E339",
+      "E 339",
+      "E-339",
+      "E340",
+      "E 340",
+      "E-340",
+      "E341",
+      "E 341",
+      "E-341",
+      "E450",
+      "E 450",
+      "E-450",
+      "E451",
+      "E 451",
+      "E-451",
+      "E452",
+      "E 452",
+      "E-452",
+      "kwas ortofosforowy",
+      "kwas fosforowy",
+      "fosforany",
+      "fosforany sodu",
+      "fosforany potasu",
+      "fosforany wapnia",
+      "difosforany",
+      "trifosforany",
+      "polifosforany",
+      "phosphoric acid",
+      "phosphates",
+      "diphosphates",
+      "triphosphates",
+      "polyphosphates"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Fosforany (np. w wędlinach, serach topionych, napojach typu cola). EFSA oceniła, że łączne spożycie fosforanów może przekraczać bezpieczny poziom u dzieci i części nastolatków. Osoby z chorobami nerek powinny szczególnie ich pilnować.",
+    "source_url": "https://www.efsa.europa.eu/en/press/news/190612",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Kofeina",
+    "aliases": [
+      "kofeina",
+      "caffeine"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Naturalna substancja z kawy, herbaty i napojów energetycznych. Według EFSA do 400 mg dziennie jest bezpieczne dla zdrowych dorosłych, a dla kobiet w ciąży i karmiących do 200 mg. Dzieci powinny przyjmować znacznie mniej.",
+    "source_url": "https://www.efsa.europa.eu/en/topics/topic/caffeine",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Cukier",
+    "aliases": [
+      "cukier",
+      "sacharoza",
+      "cukier trzcinowy",
+      "cukier brązowy",
+      "sugar",
+      "sucrose",
+      "glukoza",
+      "fruktoza",
+      "dekstroza"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Cukier dodany. EFSA uznała, że spożycie cukrów dodanych i wolnych powinno być jak najniższe w ramach zdrowej diety. Okazjonalna słodycz nie szkodzi, ale warto wybierać produkty z mniejszą ilością cukru.",
+    "source_url": "https://www.efsa.europa.eu/en/news/added-and-free-sugars-should-be-low-possible",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Syrop glukozowo-fruktozowy",
+    "aliases": [
+      "syrop glukozowo-fruktozowy",
+      "syrop fruktozowo-glukozowy",
+      "syrop glukozowy",
+      "syrop kukurydziany",
+      "glucose-fructose syrup",
+      "fructose-glucose syrup",
+      "glucose syrup",
+      "high fructose corn syrup",
+      "HFCS"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Słodki syrop dodawany zamiast cukru, np. do napojów i słodyczy. WHO zalicza syropy do „cukrów wolnych” i zaleca, by stanowiły mniej niż 10% energii z diety (najlepiej poniżej 5%, ok. 25 g dziennie).",
+    "source_url": "https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Sól",
+    "aliases": [
+      "sól",
+      "sól kuchenna",
+      "sól morska",
+      "sól himalajska",
+      "chlorek sodu",
+      "salt",
+      "sodium chloride"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Główne źródło sodu w diecie. WHO zaleca dorosłym mniej niż 5 g soli dziennie (ok. łyżeczki), a nadmiar podnosi ciśnienie krwi. Dużo soli kryje się w pieczywie, wędlinach, serach i daniach gotowych.",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Olej palmowy",
+    "aliases": [
+      "olej palmowy",
+      "tłuszcz palmowy",
+      "olej z ziaren palmowych",
+      "olej palmowy utwardzony",
+      "stearyna palmowa",
+      "palm oil",
+      "palm fat",
+      "palm kernel oil"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Tłuszcz roślinny w słodyczach, ciastkach i margarynach. EFSA wskazała, że w rafinowanym oleju palmowym powstaje najwięcej zanieczyszczeń procesowych (estry glicydolu, 3-MCPD), które budzą obawy przy dużym spożyciu, zwłaszcza u dzieci. Nie trzeba go unikać całkowicie, ale warto ograniczać.",
+    "source_url": "https://www.efsa.europa.eu/en/press/news/160503a",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Siarczyny i dwutlenek siarki",
+    "aliases": [
+      "E220",
+      "E 220",
+      "E-220",
+      "E221",
+      "E 221",
+      "E-221",
+      "E222",
+      "E 222",
+      "E-222",
+      "E223",
+      "E 223",
+      "E-223",
+      "E224",
+      "E 224",
+      "E-224",
+      "E226",
+      "E 226",
+      "E-226",
+      "E227",
+      "E 227",
+      "E-227",
+      "E228",
+      "E 228",
+      "E-228",
+      "dwutlenek siarki",
+      "ditlenek siarki",
+      "siarczyny",
+      "siarczyn sodu",
+      "disiarczyn sodu",
+      "disiarczyn potasu",
+      "pirosiarczyn sodu",
+      "pirosiarczyn potasu",
+      "sulphur dioxide",
+      "sulfur dioxide",
+      "sulphites",
+      "sulfites",
+      "sodium metabisulphite",
+      "potassium metabisulphite"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Konserwanty m.in. w winie, suszonych owocach i chrzanie. Prawo UE zalicza je do alergenów, które muszą być wyróżnione na etykiecie, bo u części osób (np. z astmą) mogą wywoływać reakcje. Dla pozostałych zwykle nie stanowią problemu.",
+    "source_url": "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32011R1169",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Sorbitol",
+    "aliases": [
+      "E420",
+      "E 420",
+      "E-420",
+      "sorbitol",
+      "syrop sorbitolowy",
+      "sorbitol syrup"
+    ],
+    "type": "food",
+    "level": "limit",
+    "reason": "Słodzik z grupy polioli, np. w gumach do żucia i słodyczach bez cukru. Prawo UE wymaga przy ponad 10% polioli ostrzeżenia, że spożycie w nadmiernych ilościach może mieć efekt przeczyszczający. W małych ilościach nie szkodzi.",
+    "source_url": "https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:32011R1169",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Sukraloza",
+    "aliases": [
+      "E955",
+      "E 955",
+      "E-955",
+      "sukraloza",
+      "sucralose"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Słodzik ok. 600 razy słodszy od cukru. EFSA w 2026 r. potwierdziła, że jest bezpieczna w obecnych zastosowaniach, a spożycie mieści się poniżej bezpiecznej dawki 15 mg na kg masy ciała. EFSA zwraca uwagę, że przy pieczeniu w wysokiej temperaturze mogą powstawać związki chloru, więc lepiej nie używać jej do domowego pieczenia.",
+    "source_url": "https://www.efsa.europa.eu/en/news/efsa-finds-sucralose-safe-when-used-currently-authorised-cannot-confirm-safety-extending-its",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Acesulfam K",
+    "aliases": [
+      "E950",
+      "E 950",
+      "E-950",
+      "acesulfam K",
+      "acesulfam potasu",
+      "acesulfame K",
+      "acesulfame potassium"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Słodzik w napojach i produktach „bez cukru”. Komitet ekspertów FAO/WHO (JECFA) ustalił bezpieczną dawkę 15 mg na kg masy ciała dziennie, której przy zwykłej diecie się nie przekracza.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3613",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Sacharyna",
+    "aliases": [
+      "E954",
+      "E 954",
+      "E-954",
+      "sacharyna",
+      "sacharynian sodu",
+      "saccharin",
+      "sodium saccharin"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Jeden z najstarszych słodzików. JECFA (FAO/WHO) ustalił bezpieczną dawkę 5 mg na kg masy ciała dziennie; w zwykłych ilościach nie budzi zastrzeżeń.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3164",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Glikozydy stewiolowe (stewia)",
+    "aliases": [
+      "E960",
+      "E 960",
+      "E-960",
+      "glikozydy stewiolowe",
+      "stewia",
+      "stevia",
+      "steviol glycosides",
+      "rebaudiozyd A",
+      "rebaudioside A"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Słodzik z liści stewii. JECFA (FAO/WHO) potwierdził bezpieczną dawkę 4 mg (w przeliczeniu na stewiol) na kg masy ciała dziennie; przy zwykłym spożyciu nie budzi zastrzeżeń.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/267",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Erytrytol",
+    "aliases": [
+      "E968",
+      "E 968",
+      "E-968",
+      "erytrytol",
+      "erythritol"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Słodzik z grupy polioli. JECFA (FAO/WHO) nie wyznaczył dla niego limitu dziennego (ADI „nieokreślone”), co oznacza brak zastrzeżeń przy normalnym stosowaniu.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/961",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Pektyny",
+    "aliases": [
+      "E440",
+      "E 440",
+      "E-440",
+      "pektyna",
+      "pektyny",
+      "pektyna jabłkowa",
+      "pektyna cytrusowa",
+      "pectin",
+      "pectins"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Naturalna substancja żelująca z owoców (dżemy, galaretki). JECFA (FAO/WHO) nie wyznaczył limitu dziennego (ADI „nieokreślone”) i uznał ją za bezpieczną nawet w mleku dla niemowląt.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3043",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Guma ksantanowa",
+    "aliases": [
+      "E415",
+      "E 415",
+      "E-415",
+      "guma ksantanowa",
+      "ksantan",
+      "xanthan gum"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Zagęstnik w sosach i dressingach. JECFA (FAO/WHO) nie wyznaczył limitu dziennego (ADI „nieokreślone”) i nie miał zastrzeżeń nawet do jej użycia w mleku dla niemowląt.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/802",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Guma guar",
+    "aliases": [
+      "E412",
+      "E 412",
+      "E-412",
+      "guma guar",
+      "mączka guar",
+      "guar gum"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Zagęstnik z nasion guaru, np. w lodach i sosach. JECFA (FAO/WHO) nie wyznaczył limitu dziennego (ADI „nieokreślone”), co oznacza brak zastrzeżeń w zwykłych ilościach.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/863",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Mączka chleba świętojańskiego",
+    "aliases": [
+      "E410",
+      "E 410",
+      "E-410",
+      "mączka chleba świętojańskiego",
+      "guma z nasion chleba świętojańskiego",
+      "karuba",
+      "locust bean gum",
+      "carob bean gum"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Zagęstnik z nasion drzewa karobowego, np. w lodach i jogurtach. JECFA (FAO/WHO) nie wyznaczył limitu dziennego (ADI „nieokreślone”); ta ocena nie dotyczy niemowląt poniżej 12 tygodni.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2872",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Agar",
+    "aliases": [
+      "E406",
+      "E 406",
+      "E-406",
+      "agar",
+      "agar-agar",
+      "agar agar"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Naturalna substancja żelująca z alg morskich, np. w galaretkach i piankach. JECFA (FAO/WHO) nie ograniczył jego dziennego spożycia (ADI „nieograniczone”).",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1163",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Karagen",
+    "aliases": [
+      "E407",
+      "E 407",
+      "E-407",
+      "karagen",
+      "karagenina",
+      "carrageenan"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Zagęstnik z alg morskich, np. w deserach mlecznych i wędlinach. JECFA (FAO/WHO) nie wyznaczył limitu dziennego (ADI „nieokreślone”) i uznał jego użycie w mleku dla niemowląt (do 1000 mg/l) za niebudzące obaw.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/377",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Guma arabska",
+    "aliases": [
+      "E414",
+      "E 414",
+      "E-414",
+      "guma arabska",
+      "guma akacjowa",
+      "gum arabic",
+      "acacia gum"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Naturalna żywica z akacji, stosowana jako zagęstnik i stabilizator. JECFA (FAO/WHO) nie wyznaczył limitu dziennego (ADI „nieokreślone”).",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/865",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Lecytyny",
+    "aliases": [
+      "E322",
+      "E 322",
+      "E-322",
+      "lecytyna",
+      "lecytyny",
+      "lecytyna sojowa",
+      "lecytyna słonecznikowa",
+      "lecytyna rzepakowa",
+      "lecithin",
+      "lecithins",
+      "soy lecithin",
+      "sunflower lecithin"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Emulgator, np. w czekoladzie, zwykle z soi lub słonecznika. JECFA (FAO/WHO) nie ograniczył jego dziennego spożycia (ADI „nieograniczone”). Osoby uczulone na soję powinny sprawdzić, z czego pochodzi lecytyna.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1477",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Kwas askorbinowy (witamina C)",
+    "aliases": [
+      "E300",
+      "E 300",
+      "E-300",
+      "E301",
+      "E 301",
+      "E-301",
+      "kwas askorbinowy",
+      "kwas L-askorbinowy",
+      "askorbinian sodu",
+      "witamina C",
+      "ascorbic acid",
+      "sodium ascorbate",
+      "vitamin C"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Witamina C używana jako przeciwutleniacz. JECFA (FAO/WHO) nie wyznaczył limitu dziennego dla kwasu askorbinowego i jego soli (ADI „nieokreślone”).",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/59",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Kwas cytrynowy",
+    "aliases": [
+      "E330",
+      "E 330",
+      "E-330",
+      "E331",
+      "E 331",
+      "E-331",
+      "E332",
+      "E 332",
+      "E-332",
+      "E333",
+      "E 333",
+      "E-333",
+      "kwas cytrynowy",
+      "cytrynian sodu",
+      "cytryniany sodu",
+      "cytrynian potasu",
+      "cytryniany potasu",
+      "cytrynian wapnia",
+      "citric acid",
+      "sodium citrate",
+      "potassium citrate"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Regulator kwasowości, naturalnie obecny w cytrusach. JECFA (FAO/WHO) nie ograniczył dziennego spożycia kwasu cytrynowego i jego soli (ADI „nieograniczone”).",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/3594",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Sorbinian potasu",
+    "aliases": [
+      "E200",
+      "E 200",
+      "E-200",
+      "E202",
+      "E 202",
+      "E-202",
+      "E203",
+      "E 203",
+      "E-203",
+      "sorbinian potasu",
+      "kwas sorbowy",
+      "sorbinian wapnia",
+      "potassium sorbate",
+      "sorbic acid",
+      "calcium sorbate"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Konserwant, np. w serach, ciastach i napojach. JECFA (FAO/WHO) ustalił bezpieczną dawkę 25 mg na kg masy ciała dziennie (w przeliczeniu na kwas sorbowy), której przy zwykłej diecie się nie przekracza.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2724",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Benzoesan sodu",
+    "aliases": [
+      "E211",
+      "E 211",
+      "E-211",
+      "E210",
+      "E 210",
+      "E-210",
+      "E212",
+      "E 212",
+      "E-212",
+      "benzoesan sodu",
+      "kwas benzoesowy",
+      "benzoesan potasu",
+      "sodium benzoate",
+      "benzoic acid",
+      "potassium benzoate"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Konserwant w napojach, sosach i marynatach. JECFA (FAO/WHO) w 2021 r. ustalił grupową bezpieczną dawkę 20 mg na kg masy ciała dziennie (wcześniej 5 mg), więc w zwykłych ilościach nie budzi zastrzeżeń.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1098",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Kurkumina",
+    "aliases": [
+      "E100",
+      "E 100",
+      "E-100",
+      "kurkumina",
+      "curcumin",
+      "ekstrakt z kurkumy"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Żółty barwnik z kurkumy. JECFA (FAO/WHO) ustalił bezpieczną dawkę 3 mg na kg masy ciała dziennie; w ilościach używanych do barwienia żywności nie budzi zastrzeżeń.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1355",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Wodorowęglan sodu (soda oczyszczona)",
+    "aliases": [
+      "E500",
+      "E 500",
+      "E500ii",
+      "E 500ii",
+      "E500(ii)",
+      "wodorowęglan sodu",
+      "kwaśny węglan sodu",
+      "soda oczyszczona",
+      "sodium bicarbonate",
+      "sodium hydrogen carbonate",
+      "baking soda"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Substancja spulchniająca w pieczywie i ciastkach. JECFA (FAO/WHO) nie ograniczył jej dziennego spożycia (ADI „nieograniczone”).",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/1892",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Węglan wapnia",
+    "aliases": [
+      "E170",
+      "E 170",
+      "E-170",
+      "węglan wapnia",
+      "węglany wapnia",
+      "calcium carbonate"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Substancja przeciwzbrylająca i źródło wapnia. JECFA (FAO/WHO) nie ograniczył jej stosowania w żywności (ADI „nieograniczone”), pod warunkiem uwzględnienia łącznej ilości wapnia w diecie.",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/457",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Dwutlenek krzemu",
+    "aliases": [
+      "E551",
+      "E 551",
+      "E-551",
+      "dwutlenek krzemu",
+      "ditlenek krzemu",
+      "krzemionka",
+      "silicon dioxide",
+      "silica"
+    ],
+    "type": "food",
+    "level": "ok",
+    "reason": "Substancja przeciwzbrylająca, np. w przyprawach i soli. JECFA (FAO/WHO) nie wyznaczył dla niej limitu dziennego (ADI „nieokreślone”).",
+    "source_url": "https://apps.who.int/food-additives-contaminants-jecfa-database/Home/Chemical/2462",
+    "checked_date": "2026-12-25"
+  }
+]
