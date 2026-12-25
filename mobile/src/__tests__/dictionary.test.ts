@@ -204,3 +204,24 @@ describe('poprawki 1.1.3', () => {
     }
   });
 });
+
+describe('poprawki z testu na prawdziwych produktach', () => {
+  test('przecinek dziesiętny i „Produkt może zawierać”', () => {
+    expect(splitIngredients('62% płatki owsiane, 25,5% rodzynki, sól. Produkt może zawierać orzechy.')).toEqual([
+      'płatki owsiane',
+      'rodzynki',
+      'sól',
+    ]);
+  });
+
+  test('dopiski „zawiera…” i o uprawie ekologicznej nie są składnikami', () => {
+    expect(splitIngredients('woda, owies* 11%, sól. *Składniki pochodzące z upraw ekologicznych')).toEqual(['woda', 'owies', 'sól']);
+    expect(splitIngredients('cukier, zawiera źródło fenyloalaniny')).toEqual(['cukier']);
+  });
+
+  test('witaminy jako kody, białka mleka, cyklaminiany', () => {
+    const d = getDictionary('food');
+    for (const t of ['B2', 'B12', 'D2', 'białka mleka', 'owies']) expect(matchIngredient(t, d)).not.toBeNull();
+    expect(matchIngredient('cyklaminiany', d)?.entry.name).toMatch(/^E952/);
+  });
+});

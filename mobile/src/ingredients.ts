@@ -50,6 +50,18 @@ export function stricter(a: Level | null, b: Level | null): Level | null {
 // Ujednolica tekst do porównań:
 // małe litery, bez polskich znaków (OCR często je gubi), "E 250" / "e-250" -> "e250",
 // pojedyncze spacje zamiast wielu.
+const EXTRA_ALIASES: [string, string][] = [
+  ['cyklaminiany', 'E952'],
+  ['cyklaminian sodu', 'E952'],
+  ['cyklaminian', 'E952'],
+  ['B1', 'tiamina'],
+  ['B2', 'ryboflawina'],
+  ['B6', 'witamina B6'],
+  ['B9', 'kwas foliowy'],
+  ['D2', 'witamina D'],
+  ['D3', 'witamina D'],
+];
+
 export function normalize(text: string): string {
   return text
     .toLowerCase()
@@ -246,6 +258,11 @@ export function buildDictionary(entries: IngredientEntry[], type: ProductType, e
   }
   for (const entry of extra) {
     if (entry.type === type) addEntry(byAlias, entry, true);
+  }
+  // Polskie nazwy z etykiet, których brakuje w taksonomii (wskazują na istniejący wpis).
+  for (const [alias, target] of EXTRA_ALIASES) {
+    const found = byAlias.get(normalize(target));
+    if (found && !byAlias.has(normalize(alias))) byAlias.set(normalize(alias), found);
   }
   let maxWords = 1;
   const byLength = new Map<number, string[]>();

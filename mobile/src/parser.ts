@@ -79,6 +79,8 @@ const NOTE_WORDS = /^(minimum|min|maksimum|maks|max|co najmniej|nie mniej niż|o
 function isNote(name: string): boolean {
   const n = name.trim();
   if (NOTE_WORDS.test(n)) return true;
+  // „zawiera źródło fenyloalaniny”, „zawiera naturalnie występujące cukry…”, „składnik ekologiczny”
+  if (/^(zawiera|contains)\s/i.test(n) || /^sk[łl]adniki? ekologiczn/i.test(n) || /^produkt$/i.test(n)) return true;
   // „z soi”, „ze słonecznika”, „from milk” – krótki dopisek o pochodzeniu (najwyżej 3 słowa)
   return /^(z|ze|from)\s+\S+(\s+\S+){0,2}$/i.test(n) && !/\d/.test(n);
 }
@@ -120,7 +122,11 @@ function clean(part: string): string {
 export function splitIngredients(rawText: string): string[] {
   let text = extractIngredientsSection(rawText);
   // „Może zawierać …” to śladowe ilości (alergeny sprawdzamy osobno), nie składniki.
-  text = text.split(/\b(mo[żz]e zawiera[ćc]|mo[żz]e zawiera[ćc] [śs]ladowe|may contain)/i)[0];
+  text = text.split(/\b((produkt )?mo[żz]e zawiera[ćc]|may contain)/i)[0];
+  // Przecinek dziesiętny („25,5% rodzynki”) to nie separator składników.
+  text = text.replace(/(\d),(\d)/g, '$1.$2');
+  // Dopiski o uprawie ekologicznej to nie składniki.
+  text = text.replace(/\*?\s*sk[łl]adniki? pochodz[ąa]c[ey]+ z (upraw|rolnictwa) ekologiczn\w*/gi, ' ');
 
   const result: string[] = [];
   for (const part of splitTopLevel(text)) {
