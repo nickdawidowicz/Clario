@@ -35,6 +35,20 @@ export async function insertScan(db: Db, s: Scan): Promise<void> {
   );
 }
 
+// Aktualizuje istniejący wpis (np. po poprawieniu składu) zamiast dodawać nowy.
+export async function updateScan(
+  db: Db,
+  uid: string,
+  fields: Partial<Pick<Scan, 'name' | 'type' | 'score' | 'product_json' | 'ingredients_text'>>,
+): Promise<void> {
+  const keys = (['name', 'type', 'score', 'product_json', 'ingredients_text'] as const).filter((k) => k in fields);
+  if (keys.length === 0) return;
+  await db.runAsync(`UPDATE scans SET ${keys.map((k) => `${k} = ?`).join(', ')} WHERE uid = ?`, [
+    ...keys.map((k) => fields[k] ?? null),
+    uid,
+  ]);
+}
+
 export async function listScans(db: Db): Promise<Scan[]> {
   return db.getAllAsync<Scan>('SELECT * FROM scans ORDER BY created_at DESC, uid DESC');
 }

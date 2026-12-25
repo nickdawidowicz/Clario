@@ -120,11 +120,14 @@ export function cosmeticLevel(restriction: string): { level: Level; reason: stri
     };
   }
   if (annexes.has('II') && annexes.size === 1) {
+    // Wpisy z zał. II w CosIng często dotyczą tylko jednej postaci składnika (np. wazelina zakazana,
+    // gdy nie jest w pełni oczyszczona; olejki cytrusowe – tylko nadmiar furokumaryn). Dlatego „uwaga”, nie „unikać”.
     return {
-      level: 'avoid',
+      level: 'note',
       reason:
-        'Jest na unijnej liście substancji ZAKAZANYCH w kosmetykach (załącznik II rozporządzenia ' +
-        `1223/2009). Nie powinno go być w kosmetyku sprzedawanym w UE. ${where}`,
+        'CosIng łączy go z listą substancji zakazanych w kosmetykach (załącznik II rozporządzenia 1223/2009). ' +
+        'Zwykle zakaz dotyczy tylko określonej postaci lub zanieczyszczeń (np. niedostatecznie oczyszczonej ' +
+        `wazeliny), a legalny kosmetyk z UE musi zawierać dozwoloną postać. Szczegóły w CosIng. ${where}`,
     };
   }
   if (annexes.has('II')) {
@@ -304,14 +307,19 @@ export function matchIngredient(ingredient: string, dict: Dictionary): Match | n
   const exact = dict.byAlias.get(text);
   if (exact) return { entry: exact, fuzzy: false };
 
+  // Fragmenty nazwy (całe słowa). Wygrywa najpoważniejszy poziom, przy remisie – najdłuższy fragment:
+  // „olej palmowy częściowo utwardzony” -> tłuszcze trans (unikać), a nie sam olej palmowy.
   const words = text.split(' ');
+  let best: { entry: IngredientEntry; rank: number; size: number } | null = null;
   for (let size = Math.min(words.length - 1, dict.maxWords); size >= 1; size--) {
     for (let start = 0; start + size <= words.length; start++) {
-      const key = words.slice(start, start + size).join(' ');
-      const found = dict.byAlias.get(key);
-      if (found) return { entry: found, fuzzy: false };
+      const found = dict.byAlias.get(words.slice(start, start + size).join(' '));
+      if (!found) continue;
+      const rank = found.level === null ? -1 : SEVERITY[found.level];
+      if (!best || rank > best.rank || (rank === best.rank && size > best.size)) best = { entry: found, rank, size };
     }
   }
+  if (best) return { entry: best.entry, fuzzy: false };
 
   // Nie przy numerach (CI 77891 i CI 77491 to różne barwniki), ale pojedyncza cyfra w słowie to zwykle błąd OCR (0 zamiast o).
   if (text.length >= 6 && !/\d{2,}/.test(text)) {
@@ -346,12 +354,13 @@ const PLANT_PARTS: [RegExp, string][] = [
 
 export function botanicalEntry(ingredient: string): IngredientEntry | null {
   const text = ingredient.trim();
-  // Łacińska nazwa: dwa słowa z wielkiej i małej litery na początku, np. „Olea europaea”.
-  if (!/^[A-Z][a-z]+\s+[A-Za-z][a-z]+\s+\S/.test(text)) return null;
+  // Łacińska nazwa: dwa słowa na początku, np. „Olea Europaea” albo „OLEA EUROPAEA” (OCR).
+  if (!/^[a-z]+\s+[a-z]+\s+\S/i.test(text)) return null;
   const part = PLANT_PARTS.find(([re]) => re.test(text));
   if (!part) return null;
+  const name = text === text.toUpperCase() ? text.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : text;
   return {
-    name: text,
+    name,
     aliases: [],
     type: 'cosmetic',
     level: null,

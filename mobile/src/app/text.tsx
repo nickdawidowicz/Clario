@@ -10,7 +10,7 @@ import { analyzeText } from '../analyze';
 import { Button, COLORS, Disclaimer, styles, useDb } from '../components/ui';
 import { isOcrAvailable, recognizeText } from '../ocr';
 import { extractIngredientsSection } from '../parser';
-import { addScan, getUserNutriments, parseNutriments, saveCorrection, saveUserNutriments } from '../storage';
+import { addScan, getUserNutriments, parseNutriments, saveCorrection, saveUserNutriments, updateScan } from '../storage';
 import type { Nutriments, ProductType } from '../sources';
 
 // Pola wartości odżywczych (na 100 g).
@@ -46,7 +46,7 @@ function toNutriments(texts: NutrientTexts): Nutriments | null {
 }
 
 export default function TextScreen() {
-  const params = useLocalSearchParams<{ photo?: string; code?: string; type?: string; text?: string; n?: string }>();
+  const params = useLocalSearchParams<{ photo?: string; code?: string; uid?: string; type?: string; text?: string; n?: string }>();
   const db = useDb();
   const [type, setType] = useState<ProductType>(params.type === 'cosmetic' ? 'cosmetic' : 'food');
   const [text, setText] = useState(params.text ?? '');
@@ -127,11 +127,16 @@ export default function TextScreen() {
       return;
     }
     const nutriments = type === 'food' ? toNutriments(nutrients) : null;
-    if (params.code) {
-      // Produkt z kodem: zapamiętaj poprawiony skład i wartości, pokaż wynik dla tego kodu.
-      await saveCorrection(db, params.code, type, clean);
-      await saveUserNutriments(db, { code: params.code }, nutriments);
-      router.dismissTo({ pathname: '/result', params: { code: params.code } });
+    if (params.code || params.uid) {
+      // Produkt z kodem: zapamiętaj poprawiony skład i wartości dla tego kodu.
+      if (params.code) await saveCorrection(db, params.code, type, clean);
+      // Wpis z historii: popraw ten sam wpis (bez tworzenia duplikatu). Ocenę przeliczy ekran wyniku.
+      if (params.uid) await updateScan(db, params.uid, { type, ingredients_text: clean });
+      await saveUserNutriments(db, params.code ? { code: params.code } : { uid: params.uid }, nutriments);
+      router.dismissTo({
+        pathname: '/result',
+        params: params.uid ? { uid: params.uid } : { code: params.code },
+      });
       return;
     }
     const analysis = analyzeText(clean, type, nutriments);

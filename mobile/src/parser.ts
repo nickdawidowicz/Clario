@@ -73,6 +73,16 @@ function isCategory(name: string): boolean {
   return CATEGORIES.includes(n);
 }
 
+// Dopiski, które nie są składnikami: pochodzenie („z soi”, „z mleka”, „from milk”)
+// i słowa przy zawartości („minimum”, „co najmniej”).
+const NOTE_WORDS = /^(minimum|min|maksimum|maks|max|co najmniej|nie mniej niż|około|ok)$/i;
+function isNote(name: string): boolean {
+  const n = name.trim();
+  if (NOTE_WORDS.test(n)) return true;
+  // „z soi”, „ze słonecznika”, „from milk” – krótki dopisek o pochodzeniu (najwyżej 3 słowa)
+  return /^(z|ze|from)\s+\S+(\s+\S+){0,2}$/i.test(n) && !/\d/.test(n);
+}
+
 // Dzieli tekst po przecinkach/średnikach, ale nie wewnątrz nawiasów.
 // "a, b (c, d), e" -> ["a", "b (c, d)", "e"]
 export function splitTopLevel(text: string): string[] {
@@ -131,7 +141,7 @@ export function splitIngredients(rawText: string): string[] {
   // "emulgator: E471" -> "E471" (słowo przed dwukropkiem to tylko kategoria)
   return result
     .map((name) => (name.includes(':') ? clean(name.split(':').pop()!) || name : name))
-    .filter((name) => name.length > 1);
+    .filter((name) => name.length > 1 && !isNote(name));
 }
 
 // Dzieli skład i dla każdego składnika szuka wpisu w słowniku.

@@ -111,6 +111,17 @@ COSMETIC_FUNCTIONS = {
     "light-stabilizer": "chroni produkt przed światłem",
 }
 
+# Popularne składniki z polskich etykiet, których nie ma w taksonomii Open Food Facts pod tą nazwą:
+# [nazwa, inne nazwy, kategoria]. Tylko rozpoznanie – bez oceny.
+EXTRA_PLAIN = [
+    ["olej rzepakowy", ["olej z rzepaku", "rapeseed oil", "canola oil"], "olej roślinny"],
+    ["oliwa z oliwek", ["olive oil", "oliwa"], "olej roślinny"],
+    ["jaja", ["jaja kurze", "jajka", "jajo", "eggs", "egg"], "jaja"],
+    ["błonnik", ["błonnik pokarmowy", "błonnik roślinny", "fibre", "fiber"], "błonnik"],
+    ["zioła", ["zioła prowansalskie", "herbs"], "przyprawy"],
+    ["imbir", ["korzeń imbiru", "ginger"], "przyprawy"],
+]
+
 # Grupy ludzi w ocenach EFSA.
 GROUPS = {
     "en:infants": "niemowlęta",
@@ -302,6 +313,12 @@ def build_food():
             continue  # bez polskiej nazwy nie pokażemy sensownego opisu
         parent = find_parent_name(ingredients, value)
         plain.append([pl, unique([en]) if en and en.lower() != pl.lower() else [], parent or ""])
+
+    # Popularne nazwy z polskich etykiet, których brakuje w taksonomii (tylko rozpoznanie, bez oceny).
+    known = {p[0].lower() for p in plain}
+    for name, aliases, parent in EXTRA_PLAIN:
+        if name.lower() not in known:
+            plain.append([name, aliases, parent])
 
     print(f"Jedzenie: {len(entries)} dodatków (z oceną EFSA: {sum(1 for x in entries if x['level'])}), "
           f"{len(plain)} zwykłych składników, sprawdzone DOI: {sum(checked.values())}/{len(checked)}")
