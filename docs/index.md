@@ -51,4 +51,4 @@ Aplikacja nie jest skierowana do dzieci i nie zbiera danych osobowych.
 
 ## Kontakt
 
-Pytania: zgłoś je na stronie projektu <https://github.com/nickdawidowicz/Clario/issues>.
+Pytania: zgłoś je na stronie <https://github.com/nickdawidowicz/clario-polityka/issues>.

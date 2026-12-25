@@ -61,9 +61,9 @@ APK możesz wysłać mamie (np. przez Dysk albo kabel). Na telefonie trzeba zezw
 ## 4. Google Play – lista kontrolna
 
 - [ ] Konto deweloperskie Google Play (osobiste), 25 USD.
-- [ ] Polityka prywatności opublikowana na GitHub Pages: w ustawieniach repozytorium
-      *Settings → Pages → Branch: main, folder: /docs*. Adres:
-      `https://nickdawidowicz.github.io/Clario/` (repozytorium musi być publiczne albo konto GitHub Pro).
+- [x] Polityka prywatności opublikowana: <https://nickdawidowicz.github.io/clario-polityka/>
+      (osobne publiczne repozytorium `clario-polityka`; ten adres wpisz w Google Play Console).
+      Po zmianie `docs/index.md` skopiuj tekst także do tamtego repozytorium.
 - [ ] Ikona 512×512 PNG, grafika 1024×500, min. 2 zrzuty ekranu telefonu – gotowe w `docs/google-play/` (zrzuty w `zrzuty/`).
 - [ ] Opis krótki (do 80 znaków) i pełny, po polsku.
 - [ ] Kategoria: Zdrowie i fitness (albo Jedzenie i napoje). Bez reklam: zaznacz „Nie zawiera reklam”.

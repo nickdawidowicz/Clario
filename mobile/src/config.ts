@@ -9,7 +9,7 @@ export const TAGLINE = 'Twoja zdrowa baza jedzenia i kosmetyków';
 // Kontakt wysyłany w nagłówku User-Agent (Open Food Facts prosi o e-mail lub stronę,
 // żeby mogli się odezwać, gdy aplikacja robi coś złego).
 // Adres projektu (zamiast prywatnego e-maila). Możesz tu wpisać osobny e-mail dla aplikacji.
-export const CONTACT = 'https://github.com/nickdawidowicz/Clario';
+export const CONTACT = 'https://github.com/nickdawidowicz/clario-polityka';
 
 // Np. "Clario/0.1.0 (kontakt@example.com)"
 export const USER_AGENT = `${APP_NAME}/${APP_VERSION} (${CONTACT})`;
