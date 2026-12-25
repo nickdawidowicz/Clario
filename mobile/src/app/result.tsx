@@ -55,8 +55,6 @@ export default function ResultScreen() {
   );
 
   const load = useCallback(async () => {
-    setView({ kind: 'loading' });
-
     // --- Wpis z historii: działa bez internetu ---
     if (params.uid) {
       const scan = await getScan(db, params.uid);
@@ -113,8 +111,16 @@ export default function ResultScreen() {
   }, [db, params.code, params.uid, remember]);
 
   useEffect(() => {
+    // load() jest asynchroniczne: stan zmienia się dopiero po odczycie z bazy/internetu.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
   }, [load]);
+
+  // „Spróbuj ponownie”: pokaż kółko ładowania i szukaj jeszcze raz.
+  function retry() {
+    setView({ kind: 'loading' });
+    load();
+  }
 
   // Przejście do ekranu poprawiania / wpisywania składu.
   function editText(opts: { code?: string; type?: ProductType; text?: string | null; photo?: boolean }) {
@@ -170,7 +176,7 @@ export default function ResultScreen() {
         <Text style={{ marginTop: 8 }}>
           Sprawdź internet i spróbuj ponownie. Skład ze zdjęcia albo wpisany ręcznie ocenimy też bez internetu.
         </Text>
-        <Button title="Spróbuj ponownie" onPress={load} />
+        <Button title="Spróbuj ponownie" onPress={retry} />
         <Button title="📷  Zrób zdjęcie składu" kind="secondary" onPress={() => editText({ code: view.code, photo: true })} />
         <Button title="✏️  Wpisz skład" kind="secondary" onPress={() => editText({ code: view.code })} />
       </ScrollView>
