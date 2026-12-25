@@ -35,7 +35,7 @@ export const SCORING = {
   maxIngredientPenalty: 50,
   // Te składniki liczymy już w wartościach odżywczych (cukry, sól) – przy pełnej ocenie
   // nie odejmujemy za nie drugi raz (nadal są pokazane w „Na co uważać”).
-  coveredByNutrients: ['Cukier', 'Syrop glukozowo-fruktozowy', 'Sól'],
+  coveredByNutrients: ['Cukier', 'Syrop glukozowy lub glukozowo-fruktozowy', 'Sól'],
 
   // Ocena tylko ze składu (kosmetyki, zdjęcie składu) wymaga, żeby słownik znał
   // co najmniej taką część składników. Inaczej: „za mało danych”.
