@@ -28,7 +28,14 @@
       "tłuszcze trans",
       "partially hydrogenated oil",
       "partially hydrogenated vegetable oil",
-      "trans fat"
+      "trans fat",
+      "częściowo utwardzony",
+      "częściowo utwardzone",
+      "częściowo utwardzonych",
+      "częściowo utwardzonego",
+      "częściowo uwodorniony",
+      "częściowo uwodornione",
+      "partially hydrogenated"
     ],
     "type": "food",
     "level": "avoid",

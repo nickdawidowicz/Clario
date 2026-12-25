@@ -1,7 +1,7 @@
 // Ekran 3: wynik. Ocena, kolor, za co punkty, składniki (dotknij -> „dlaczego” i źródło).
 // Wejście: ?code=... (produkt z bazy) albo ?uid=... (wpis z historii).
 
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, ScrollView, Text, View } from 'react-native';
 import { analyzeProduct, analyzeText, Analysis } from '../analyze';
@@ -25,6 +25,7 @@ import {
   getScan,
   getSetting,
   getUserNutriments,
+  updateScan,
 } from '../storage';
 import { lookupProduct, Nutriments, Product, ProductType } from '../sources';
 
@@ -39,6 +40,7 @@ type View_ =
       offlineDate?: string;
       nutriments: Nutriments | null; // wpisane przez użytkownika
       uid?: string;
+      code?: string | null; // kod z wpisu historii
     }
   | { kind: 'not_found'; code: string }
   | { kind: 'error'; code: string; message: string }
@@ -53,7 +55,8 @@ export default function ResultScreen() {
   const params = useLocalSearchParams<{ code?: string; uid?: string }>();
   const db = useDb();
   const [view, setView] = useState<View_>({ kind: 'loading' });
-  const saved = useRef(false); // zapis do historii tylko raz
+  const savedUid = useRef<string | null>(null); // wpis w historii z tego ekranu (jeden)
+  const editing = useRef(false); // po powrocie z edycji składu trzeba przeliczyć wynik
   const [myAllergens, setMyAllergens] = useState<AllergenId[]>([]);
 
   // Alergeny wybrane w ustawieniach.
@@ -64,16 +67,16 @@ export default function ResultScreen() {
   // Zapisuje wynik w historii (tylko dla wejścia przez kod).
   const remember = useCallback(
     async (code: string, product: Product | null, analysis: Analysis, name: string | null) => {
-      if (saved.current) return;
-      saved.current = true;
-      await addScan(db, {
-        code,
+      const fields = {
         name,
         type: analysis.type,
         score: analysis.score.status === 'scored' ? analysis.score.score : null,
         product_json: product ? JSON.stringify(product) : null,
         ingredients_text: analysis.ingredientsText,
-      });
+      };
+      // Po poprawce składu aktualizujemy ten sam wpis zamiast dodawać kolejny.
+      if (savedUid.current) return updateScan(db, savedUid.current, fields);
+      savedUid.current = (await addScan(db, { code, ...fields })).uid;
     },
     [db],
   );
@@ -88,7 +91,9 @@ export default function ResultScreen() {
       const analysis = product
         ? analyzeProduct(product, scan.ingredients_text !== product.ingredientsText ? scan.ingredients_text : null, nutriments)
         : analyzeText(scan.ingredients_text ?? '', scan.type, nutriments);
-      return setView({ kind: 'result', product, analysis, name: scan.name, nutriments, uid: scan.uid });
+      const score = analysis.score.status === 'scored' ? analysis.score.score : null;
+      if (score !== scan.score) await updateScan(db, scan.uid, { score }); // np. po wpisaniu wartości odżywczych
+      return setView({ kind: 'result', product, analysis, name: scan.name, nutriments, uid: scan.uid, code: scan.code });
     }
 
     // --- Kod kreskowy ---
@@ -149,6 +154,15 @@ export default function ResultScreen() {
     load();
   }, [load]);
 
+  // Powrót z ekranu edycji (dismissTo wraca do tego samego ekranu) – przelicz wynik.
+  useFocusEffect(
+    useCallback(() => {
+      if (!editing.current) return;
+      editing.current = false;
+      load();
+    }, [load]),
+  );
+
   // „Spróbuj ponownie”: pokaż kółko ładowania i szukaj jeszcze raz.
   function retry() {
     setView({ kind: 'loading' });
@@ -157,16 +171,19 @@ export default function ResultScreen() {
 
   // Przejście do ekranu poprawiania / wpisywania składu.
   function editText(opts: {
-    code?: string;
+    code?: string | null;
+    uid?: string;
     type?: ProductType;
     text?: string | null;
     photo?: boolean;
     nutriments?: Nutriments | null;
   }) {
+    editing.current = true;
     router.push({
       pathname: '/text',
       params: {
         ...(opts.code ? { code: opts.code } : {}),
+        ...(opts.uid ? { uid: opts.uid } : {}),
         ...(opts.nutriments ? { n: JSON.stringify(opts.nutriments) } : {}),
         ...(opts.type ? { type: opts.type } : {}),
         ...(opts.text ? { text: opts.text } : {}),
@@ -224,12 +241,12 @@ export default function ResultScreen() {
   }
 
   // --- Wynik ---
-  const { product, analysis, name, offlineDate, nutriments } = view;
+  const { product, analysis, name, offlineDate, nutriments, uid } = view;
   const score = analysis.score;
   const noNutrition =
     analysis.type === 'food' && (score.status === 'insufficient' || (score.status === 'scored' && score.partial));
   const typeLabel = analysis.type === 'food' ? 'jedzenie' : 'kosmetyk';
-  const code = product?.code ?? params.code;
+  const code = product?.code ?? params.code ?? view.code ?? undefined;
   const allergenHits = detectAllergens(analysis.ingredientsText);
   const myHits = allergenHits.filter((h) => myAllergens.includes(h.id));
   const otherHits = allergenHits.filter((h) => !myAllergens.includes(h.id));
@@ -280,7 +297,7 @@ export default function ResultScreen() {
       {noNutrition && (
         <Button
           title="🧮  Wpisz wartości odżywcze"
-          onPress={() => editText({ code, type: analysis.type, text: analysis.ingredientsText, nutriments })}
+          onPress={() => editText({ code, uid, type: analysis.type, text: analysis.ingredientsText, nutriments })}
         />
       )}
       {analysis.ingredients.length > 0 && (
@@ -309,7 +326,7 @@ export default function ResultScreen() {
       {analysis.ingredients.length === 0 ? (
         <>
           <Text>Brak składu w bazie.</Text>
-          <Button title="📷  Zrób zdjęcie składu" onPress={() => editText({ code, type: analysis.type, photo: true })} />
+          <Button title="📷  Zrób zdjęcie składu" onPress={() => editText({ code, uid, type: analysis.type, photo: true })} />
         </>
       ) : (
         <>
@@ -336,7 +353,7 @@ export default function ResultScreen() {
       <Button
         title="✏️  Popraw skład"
         kind="secondary"
-        onPress={() => editText({ code, type: analysis.type, text: analysis.ingredientsText, nutriments })}
+        onPress={() => editText({ code, uid, type: analysis.type, text: analysis.ingredientsText, nutriments })}
       />
 
       {product && (

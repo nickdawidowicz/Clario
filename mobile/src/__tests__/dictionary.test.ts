@@ -72,7 +72,8 @@ describe('szukanie w słowniku', () => {
 describe('poziomy z załączników CosIng', () => {
   test('mapowanie załączników', () => {
     expect(cosmeticLevel('').level).toBe('ok');
-    expect(cosmeticLevel('II/1373').level).toBe('avoid');
+    // Sam zakaz z zał. II często dotyczy tylko konkretnej formy (np. wazelina nieoczyszczona).
+    expect(cosmeticLevel('II/1373').level).toBe('note');
     expect(cosmeticLevel('II/1339 III/14').level).toBe('note');
     expect(cosmeticLevel('III/98 V/3').level).toBe('note');
     expect(cosmeticLevel('V/29').level).toBe('note');
@@ -173,5 +174,33 @@ describe('wartości odżywcze wpisane przez użytkownika', () => {
     expect(parseNutriments('{}')).toBeNull();
     expect(parseNutriments('zepsute')).toBeNull();
     expect(parseNutriments(null)).toBeNull();
+  });
+});
+
+describe('poprawki 1.1.3', () => {
+  const names = (text: string, type: 'food' | 'cosmetic' = 'food') =>
+    analyzeText(text, type, null).ingredients.map((i) => i.entry?.name ?? null);
+
+  test('tłuszcz utwardzony wygrywa z ogólnym „tłuszczem roślinnym”', () => {
+    const [ing] = analyzeText('częściowo utwardzony tłuszcz roślinny', 'food', null).ingredients;
+    expect(ing.entry?.level).toBe('avoid');
+  });
+
+  test('dopiski o pochodzeniu i ilości nie są składnikami', () => {
+    expect(splitIngredients('lecytyna (z soi), mleko (z mleka), kakao minimum 50%')).not.toContain('z soi');
+    const parsed = splitIngredients('mąka pszenna, lecytyna (z soi), minimum').map((i) => i.toLowerCase());
+    expect(parsed).not.toContain('z soi');
+    expect(parsed).not.toContain('minimum');
+    expect(parsed).toContain('mąka pszenna');
+  });
+
+  test('nazwa botaniczna WIELKIMI literami jest rozpoznana', () => {
+    expect(names('OLEA EUROPAEA FRUIT OIL', 'cosmetic')[0]).not.toBeNull();
+  });
+
+  test('popularne składniki jedzenia mają wpis', () => {
+    for (const n of ['olej rzepakowy', 'oliwa z oliwek', 'jaja', 'błonnik', 'imbir']) {
+      expect(names(n)[0]).not.toBeNull();
+    }
   });
 });
