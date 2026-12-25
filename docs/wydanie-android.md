@@ -55,7 +55,7 @@ cd android
 ./gradlew bundleRelease     # AAB do Google Play: android/app/build/outputs/bundle/release/app-release.aab
 ```
 
-APK możesz wysłać mamie (np. przez Dysk albo kabel). Na telefonie trzeba zezwolić na instalację
+APK możesz przekazać testerom (np. przez Dysk albo kabel). Na telefonie trzeba zezwolić na instalację
 „z nieznanych źródeł” dla aplikacji, którą otwierasz plik.
 
 ## 4. Google Play – lista kontrolna
