@@ -63,7 +63,9 @@ describe('szukanie w słowniku', () => {
     const found = matchIngredient('sodium benzoate', dict)!.entry;
     expect(found.name).toBe('Benzoesan sodu');
     expect(found.level).toBe('limit');
-    expect(found.extra?.[0].reason).toBe('EFSA: ADI przekroczone');
+    // surowsze źródło na pierwszym miejscu, nasze wyjaśnienie w „extra”
+    expect(found.reason).toBe('EFSA: ADI przekroczone');
+    expect(found.extra?.[0].reason).toBe('wyjaśnienie testowe');
   });
 });
 
@@ -128,6 +130,8 @@ describe('prawdziwe dane', () => {
     if (a.score.status === 'scored') {
       expect(a.score.partial).toBe(false);
       expect(a.score.items.find((i) => i.label === 'Cukry')?.why).toContain('FSA');
+      // cukier ze składu nie jest liczony drugi raz
+      expect(a.score.items.find((i) => i.label === 'Cukier')).toBeUndefined();
     }
   });
 

@@ -114,6 +114,7 @@ których nie ma w tekście składu (np. skład po angielsku), są dopisywane do 
     (FSA, Annex 3, Table 2).
   - NOVA 4 (ultraprzetworzone): −15.
   - Składnik ze słownika: `note` (uwaga) −2, `limit` −5, `avoid` −15 (każdy raz, razem najwyżej −50).
+    Cukier, syrop glukozowo-fruktozowy i sól nie są tu liczone drugi raz (już są w wartościach odżywczych).
   - Plusy (razem najwyżej +10): błonnik ≥ 3 g/100 g +3, ≥ 6 g +5; białko ≥ 12% energii +3,
     ≥ 20% +5. Progi jak w oświadczeniach żywieniowych UE (rozporządzenie 1924/2006).
 - **Kosmetyki, zdjęcie składu, jedzenie bez wartości odżywczych**: tylko składniki

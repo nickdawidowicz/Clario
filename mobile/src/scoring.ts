@@ -134,13 +134,14 @@ function bonusItems(n: Nutriments): ScoreItem[] {
 const LEVEL_DETAIL = { ok: 'bez zastrzeżeń', note: 'uwaga', limit: 'ograniczać', avoid: 'lepiej unikać' } as const;
 
 // Punkty za składniki ze słownika (każdy wpis liczony raz).
-function ingredientItems(ingredients: ParsedIngredient[]): ScoreItem[] {
+function ingredientItems(ingredients: ParsedIngredient[], skipCovered = false): ScoreItem[] {
   const items: ScoreItem[] = [];
   const seen = new Set<string>();
   let total = 0;
 
   for (const { entry } of ingredients) {
     if (!entry || entry.level === null || seen.has(entry.name)) continue;
+    if (skipCovered && (SCORING.coveredByNutrients as readonly string[]).includes(entry.name)) continue;
     seen.add(entry.name);
     const points = SCORING.ingredientPoints[entry.level];
     if (points === 0) continue;
@@ -182,7 +183,7 @@ export function scoreProduct(input: ScoreInput): ScoreResult {
           'głównie z przetworzonych składników i dodatków (np. aromatów, emulgatorów, słodzików).',
       });
     }
-    items.push(...ingredientItems(input.ingredients));
+    items.push(...ingredientItems(input.ingredients, true));
     items.push(...bonusItems(input.nutriments));
     partial = false;
   } else {

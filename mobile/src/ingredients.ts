@@ -213,8 +213,21 @@ function addEntry(byAlias: Map<string, IngredientEntry>, entry: IngredientEntry,
       target = existing;
       if (!existing.function && entry.function) existing.function = entry.function;
       if (entry.level !== null && entry.level !== existing.level && entry.source_url) {
-        existing.extra = [...(existing.extra ?? []), { reason: entry.reason, source_url: entry.source_url, source_name: entry.source_name }];
-        existing.level = stricter(existing.level, entry.level);
+        const extraInfo = { reason: entry.reason, source_url: entry.source_url, source_name: entry.source_name };
+        if (stricter(existing.level, entry.level) === entry.level) {
+          // Drugie źródło jest surowsze: jego wyjaśnienie idzie na pierwsze miejsce (pasuje do poziomu),
+          // a nasze dotychczasowe – do „extra”.
+          existing.extra = [
+            { reason: existing.reason, source_url: existing.source_url, source_name: existing.source_name },
+            ...(existing.extra ?? []),
+          ];
+          existing.reason = extraInfo.reason;
+          existing.source_url = extraInfo.source_url;
+          existing.source_name = extraInfo.source_name;
+          existing.level = entry.level;
+        } else {
+          existing.extra = [...(existing.extra ?? []), extraInfo];
+        }
       }
     }
   }

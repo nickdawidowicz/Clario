@@ -33,6 +33,9 @@ export const SCORING = {
   ingredientPoints: { ok: 0, note: 2, limit: 5, avoid: 15 },
   // Najwięcej punktów, jakie można odjąć łącznie za składniki.
   maxIngredientPenalty: 50,
+  // Te składniki liczymy już w wartościach odżywczych (cukry, sól) – przy pełnej ocenie
+  // nie odejmujemy za nie drugi raz (nadal są pokazane w „Na co uważać”).
+  coveredByNutrients: ['Cukier', 'Syrop glukozowo-fruktozowy', 'Sól'],
 
   // Ocena tylko ze składu (kosmetyki, zdjęcie składu) wymaga, żeby słownik znał
   // co najmniej taką część składników. Inaczej: „za mało danych”.

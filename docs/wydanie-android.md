@@ -64,7 +64,7 @@ APK możesz wysłać mamie (np. przez Dysk albo kabel). Na telefonie trzeba zezw
 - [ ] Polityka prywatności opublikowana na GitHub Pages: w ustawieniach repozytorium
       *Settings → Pages → Branch: main, folder: /docs*. Adres:
       `https://nickdawidowicz.github.io/Clario/` (repozytorium musi być publiczne albo konto GitHub Pro).
-- [ ] Ikona 512×512 PNG, grafika 1024×500, min. 2 zrzuty ekranu telefonu.
+- [ ] Ikona 512×512 PNG, grafika 1024×500, min. 2 zrzuty ekranu telefonu – gotowe w `docs/google-play/` (zrzuty w `zrzuty/`).
 - [ ] Opis krótki (do 80 znaków) i pełny, po polsku.
 - [ ] Kategoria: Zdrowie i fitness (albo Jedzenie i napoje). Bez reklam: zaznacz „Nie zawiera reklam”.
 - [ ] Ocena treści (kwestionariusz IARC).
