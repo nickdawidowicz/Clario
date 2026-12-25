@@ -56,6 +56,23 @@ Ograniczenia Expo Go:
 APK budujemy lokalnie i za darmo (etap 6): `npx expo prebuild` + Gradle. Potrzebne są Java (JDK 17)
 i Android SDK. Ten sam projekt da też plik AAB do Google Play. Szczegóły i klucz podpisu opiszemy w etapie 6.
 
+## Ocena 0–100 (`mobile/src/scoring.ts`, liczby w `mobile/src/scoring-config.ts`)
+
+- **Jedzenie z bazy** (są cukry, sól i tłuszcze nasycone): start 100.
+  - Cukry > 5 g/100 g: −10, > 22,5 g: −20. Sól > 0,3 g: −10, > 1,5 g: −20.
+    Tłuszcze nasycone > 1,5 g: −10, > 5 g: −20. Progi z brytyjskich wytycznych „świateł”
+    (FSA, Annex 3, Table 2).
+  - NOVA 4 (ultraprzetworzone): −15.
+  - Składnik ze słownika: `limit` −5, `avoid` −15 (każdy raz, razem najwyżej −50).
+  - Plusy (razem najwyżej +10): błonnik ≥ 3 g/100 g +3, ≥ 6 g +5; białko ≥ 12% energii +3,
+    ≥ 20% +5. Progi jak w oświadczeniach żywieniowych UE (rozporządzenie 1924/2006).
+- **Kosmetyki, zdjęcie składu, jedzenie bez wartości odżywczych**: tylko składniki
+  (`limit` −5, `avoid` −15), oznaczone jako **ocena częściowa**.
+- **„Za mało danych”**: brak składu albo słownik zna mniej niż 30% składników.
+- Kolory: ≥ 75 zielony, ≥ 50 żółty, ≥ 25 pomarańczowy, poniżej czerwony.
+- Każda odjęta i dodana pozycja jest pokazywana z powodem i źródłem.
+- Nieznany składnik = „brak oceny”, nigdy „bezpieczny”.
+
 ## Struktura
 
 ```
@@ -87,7 +104,7 @@ mobile/                 aplikacja Expo (TypeScript)
 ## Plan
 
 1. ✅ Pobieranie z obu baz + testy
-2. Słownik składników (30 jedzenie + 30 kosmetyki, ze źródłami), parser, ocena + testy
+2. 🔧 Słownik składników (30 jedzenie + 30 kosmetyki, ze źródłami), parser, ocena + testy
 3. Ekran skanera i wyniku (test na telefonie)
 4. Zdjęcie składu i OCR na telefonie (ML Kit), poprawianie tekstu
 5. Historia (SQLite), eksport/import, błędy i brak internetu

@@ -1,0 +1,116 @@
+// Testy podziału składu na składniki i szukania w słowniku.
+
+import { buildDictionary, findEntry, IngredientEntry, normalize } from '../ingredients';
+import { parseIngredients, splitIngredients } from '../parser';
+
+// Mały słownik testowy (prawdziwe dane są w src/data/).
+const entry = (name: string, aliases: string[], type: 'food' | 'cosmetic', level: 'ok' | 'limit' | 'avoid'): IngredientEntry => ({
+  name, aliases, type, level, reason: 'testowe wyjaśnienie składnika', source_url: 'https://example.org', checked_date: '2026-12-24',
+});
+
+const ENTRIES = [
+  entry('Benzoesan sodu', ['E211', 'sodium benzoate', 'benzoesan sodu'], 'food', 'limit'),
+  entry('Kwas cytrynowy', ['E330', 'citric acid', 'kwas cytrynowy'], 'food', 'ok'),
+  entry('Olej palmowy', ['palm oil', 'olej palmowy'], 'food', 'limit'),
+  entry('Lecytyny', ['E322', 'lecytyna', 'lecytyny', 'lecytyny sojowe', 'lecithins'], 'food', 'ok'),
+  entry('Sodium Laureth Sulfate', ['sodium laureth sulfate', 'SLES'], 'cosmetic', 'limit'),
+  entry('Kwas cytrynowy (kosmetyk)', ['citric acid'], 'cosmetic', 'ok'),
+];
+const FOOD = buildDictionary(ENTRIES, 'food');
+const COSMETIC = buildDictionary(ENTRIES, 'cosmetic');
+
+describe('normalize', () => {
+  test('ujednolica numery E, litery i polskie znaki', () => {
+    expect(normalize('E 250')).toBe('e250');
+    expect(normalize('e-330')).toBe('e330');
+    expect(normalize('Kwas Cytrynowy')).toBe('kwas cytrynowy');
+    expect(normalize('sól')).toBe('sol');
+    expect(normalize('Łój')).toBe('loj');
+  });
+});
+
+describe('splitIngredients', () => {
+  test('prosty skład z przedrostkiem i procentami', () => {
+    expect(splitIngredients('Składniki: cukier, olej palmowy 20%, orzechy laskowe 13 %.')).toEqual([
+      'cukier',
+      'olej palmowy',
+      'orzechy laskowe',
+    ]);
+  });
+
+  test('nawiasy: kategoria pominięta, środek osobno', () => {
+    expect(splitIngredients('mąka, emulgator (lecytyny sojowe, E471), sól')).toEqual([
+      'mąka',
+      'lecytyny sojowe',
+      'E471',
+      'sól',
+    ]);
+  });
+
+  test('nawiasy przy zwykłym składniku: zostaje i nazwa, i środek', () => {
+    expect(splitIngredients('czekolada (cukier, kakao), mleko')).toEqual(['czekolada', 'cukier', 'kakao', 'mleko']);
+  });
+
+  test('dwukropek: kategoria pominięta', () => {
+    expect(splitIngredients('konserwant: E211; barwniki: E102, E110')).toEqual(['E211', 'E102', 'E110']);
+  });
+
+  test('ucina „może zawierać” i łączy wyrazy przeniesione przez OCR', () => {
+    expect(splitIngredients('woda, kon-\nserwant: benzoesan sodu. Może zawierać orzechy.')).toEqual([
+      'woda',
+      'benzoesan sodu',
+    ]);
+  });
+
+  test('skład kosmetyku INCI', () => {
+    expect(splitIngredients('Ingredients: Aqua, Sodium Laureth Sulfate, Parfum, CI 19140.')).toEqual([
+      'Aqua',
+      'Sodium Laureth Sulfate',
+      'Parfum',
+      'CI 19140',
+    ]);
+  });
+
+  test('pusty tekst -> pusta lista', () => {
+    expect(splitIngredients('')).toEqual([]);
+    expect(splitIngredients('Składniki:  ')).toEqual([]);
+  });
+});
+
+describe('findEntry', () => {
+  test('dopasowanie po numerze E w różnych zapisach', () => {
+    expect(findEntry('E211', FOOD)?.name).toBe('Benzoesan sodu');
+    expect(findEntry('e 211', FOOD)?.name).toBe('Benzoesan sodu');
+    expect(findEntry('konserwant E-211', FOOD)?.name).toBe('Benzoesan sodu');
+  });
+
+  test('dopasowanie bez polskich znaków (błąd OCR)', () => {
+    expect(findEntry('benzoesan sodu', FOOD)?.name).toBe('Benzoesan sodu');
+    expect(findEntry('Olej Palmowy', FOOD)?.name).toBe('Olej palmowy');
+  });
+
+  test('nie dopasowuje kawałka słowa', () => {
+    expect(findEntry('olejek palmowy', FOOD)).toBeNull();
+  });
+
+  test('nieznany składnik -> null (brak oceny)', () => {
+    expect(findEntry('mąka pszenna', FOOD)).toBeNull();
+  });
+
+  test('słownik jedzenia i kosmetyków są osobne', () => {
+    expect(findEntry('SLES', FOOD)).toBeNull();
+    expect(findEntry('SLES', COSMETIC)?.name).toBe('Sodium Laureth Sulfate');
+  });
+});
+
+describe('parseIngredients', () => {
+  test('dzieli i ocenia', () => {
+    const result = parseIngredients('cukier, olej palmowy, E330, mąka', FOOD);
+    expect(result.map((r) => [r.text, r.entry?.name ?? null])).toEqual([
+      ['cukier', null],
+      ['olej palmowy', 'Olej palmowy'],
+      ['E330', 'Kwas cytrynowy'],
+      ['mąka', null],
+    ]);
+  });
+});
