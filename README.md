@@ -4,6 +4,8 @@ Darmowa aplikacja na Androida (później iOS): skanuje kod kreskowy albo zdjęci
 i ocenia produkt. Wszystko działa na telefonie – bez serwera, kont i reklam.
 Do internetu wychodzi tylko kod kreskowy (do Open Food Facts i Open Beauty Facts).
 
+Polityka prywatności: <https://nickdawidowicz.github.io/clario-polityka/>
+
 Dane produktów: © współtwórcy [Open Food Facts](https://world.openfoodfacts.org) i
 [Open Beauty Facts](https://world.openbeautyfacts.org), licencja
 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
@@ -55,7 +57,7 @@ lub wpisany ocenia się zawsze offline.
    ```bash
    cd mobile
    npm start              # telefon w tej samej sieci Wi-Fi co komputer
-   npm run start:tunnel   # telefon w innej sieci (np. u mamy) – przez darmowy tunel
+   npm run start:tunnel   # telefon w innej sieci – przez darmowy tunel
    ```
 3. Zeskanuj kod QR z terminala:
    - **iPhone**: zwykłym aparatem, potem dotknij powiadomienia „Otwórz w Expo Go”.
@@ -180,3 +182,13 @@ docs/                     polityka prywatności, instrukcja wydania
 6. ✅ Podpisany APK i AAB budowane lokalnie, polityka prywatności, materiały do Google Play,
    zamknięty test (min. 12 testerów przez 14 dni)
 7. Wersja iOS
+
+## Licencja
+
+© 2026 nickdawidowicz. Kod aplikacji, teksty i grafiki: **wszelkie prawa zastrzeżone** – repozytorium jest
+publiczne do wglądu, ale bez zgody autora nie wolno go kopiować, rozpowszechniać ani wykorzystywać
+(szczegóły w [LICENSE](LICENSE)).
+
+Wyjątek: pliki `mobile/src/data/generated-*.json` powstały z baz Open Food Facts i Open Beauty Facts i – jak
+wymaga ich licencja – są udostępniane na licencji [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+

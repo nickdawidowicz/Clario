@@ -1,0 +1,17 @@
+Copyright (c) 2026 nickdawidowicz. Wszelkie prawa zastrzeżone. All rights reserved.
+
+Kod źródłowy, teksty, grafiki i inne materiały w tym repozytorium są chronione prawem autorskim.
+Repozytorium jest publiczne wyłącznie do wglądu. Bez pisemnej zgody autora nie wolno ich kopiować,
+rozpowszechniać, modyfikować, publikować ani wykorzystywać w całości ani w części, w tym do tworzenia
+i wydawania innych aplikacji.
+
+Wyjątek – dane z otwartych baz:
+Pliki mobile/src/data/generated-cosmetic.json i mobile/src/data/generated-food.json są bazami danych
+pochodnymi od Open Food Facts i Open Beauty Facts (© współtwórcy) i są udostępniane na licencji
+Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+
+The source code, texts, graphics and other materials in this repository are protected by copyright.
+The repository is public for viewing only. No permission is granted to copy, distribute, modify, publish
+or reuse them, in whole or in part, without the author's prior written consent. Exception: the files
+mobile/src/data/generated-*.json are derived from Open Food Facts / Open Beauty Facts and are made
+available under the Open Database License (ODbL) 1.0.

@@ -1,2 +1,6 @@
 .ai/
 tools/.cache/
+# lokalne ustawienia narzędzi deweloperskich
+mobile/.claude/
+mobile/AGENTS.md
+mobile/CLAUDE.md
