@@ -1,1 +1,483 @@
-[]
+[
+  {
+    "name": "Fenoksyetanol",
+    "aliases": [
+      "Phenoxyethanol",
+      "2-Phenoxyethanol",
+      "fenoksyetanol"
+    ],
+    "type": "cosmetic",
+    "level": "ok",
+    "reason": "Popularny konserwant. SCCS uznał go za bezpieczny w stężeniu do 1%, także dla dzieci.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_195.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Metyloizotiazolinon (MI)",
+    "aliases": [
+      "Methylisothiazolinone",
+      "MI",
+      "metyloizotiazolinon"
+    ],
+    "type": "cosmetic",
+    "level": "avoid",
+    "reason": "Konserwant, który często uczula skórę. SCCS stwierdził, że w produktach niespłukiwanych (także chusteczkach nawilżanych) nie ma dla niego bezpiecznego stężenia; w spłukiwanych bezpieczne jest najwyżej 0,0015%.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_145.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Butyloparaben",
+    "aliases": [
+      "Butylparaben",
+      "butyloparaben",
+      "butylparaben"
+    ],
+    "type": "cosmetic",
+    "level": "ok",
+    "reason": "Konserwant z grupy parabenów. SCCS, biorąc pod uwagę obawy o wpływ na hormony, uznał go za bezpieczny w stężeniu do 0,14%.",
+    "source_url": "https://health.ec.europa.eu/publications/butylparaben-cas-no-94-26-8-ec-no-202-318-7_en",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Triklosan",
+    "aliases": [
+      "Triclosan",
+      "triklosan"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Środek przeciwbakteryjny. SCCS uznał go za bezpieczny w dopuszczonych stężeniach w większości kosmetyków, ale nie w balsamach do ciała, a w płynach do płukania ust – nie dla dzieci i młodzieży.",
+    "source_url": "https://health.ec.europa.eu/publications/safety-triclocarban-and-triclosan-substances-potential-endocrine-disrupting-properties-cosmetic_en",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Triklokarban",
+    "aliases": [
+      "Triclocarban",
+      "triklokarban"
+    ],
+    "type": "cosmetic",
+    "level": "ok",
+    "reason": "Środek przeciwbakteryjny. SCCS uznał go za bezpieczny jako konserwant do 0,2% w kosmetykach na skórę, ale nie w płynach do płukania ust.",
+    "source_url": "https://health.ec.europa.eu/publications/safety-triclocarban-and-triclosan-substances-potential-endocrine-disrupting-properties-cosmetic_en",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "PHMB (poliaminopropylobiguanid)",
+    "aliases": [
+      "Polyaminopropyl Biguanide",
+      "PHMB",
+      "Polyhexamethylene Biguanide",
+      "Polyhexanide"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Konserwant. SCCS stwierdził, że w stężeniu 0,3% nie jest bezpieczny we wszystkich kosmetykach; bezpieczne może być niższe stężenie lub tylko niektóre rodzaje produktów.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_157.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Cyklopentasiloksan (D5)",
+    "aliases": [
+      "Cyclopentasiloxane",
+      "D5",
+      "Decamethylcyclopentasiloxane",
+      "cyklopentasiloksan"
+    ],
+    "type": "cosmetic",
+    "level": "ok",
+    "reason": "Silikon nadający gładkość. SCCS uznał go za bezpieczny w kosmetykach, z wyjątkiem aerozoli do włosów i sprayów z filtrem, gdzie można go za dużo wdychać.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_174.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "o-Fenylofenol",
+    "aliases": [
+      "o-Phenylphenol",
+      "Sodium o-Phenylphenate",
+      "Potassium o-Phenylphenate",
+      "o-fenylofenol"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Konserwant. SCCS uznał stężenie 0,2% w produktach niespłukiwanych za niebezpieczne; bezpieczne jest do 0,15%.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_177.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Lilial (BMHCA)",
+    "aliases": [
+      "Butylphenyl Methylpropional",
+      "BMHCA",
+      "Lilial",
+      "Lysmeral"
+    ],
+    "type": "cosmetic",
+    "level": "avoid",
+    "reason": "Substancja zapachowa. SCCS uznał, że nie jest bezpieczna w kosmetykach – ani spłukiwanych, ani niespłukiwanych.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_187.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Witamina A (retinol)",
+    "aliases": [
+      "Retinol",
+      "Retinyl Acetate",
+      "Retinyl Palmitate",
+      "retinol",
+      "witamina A"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Składnik przeciwzmarszczkowy. SCCS uznał poszczególne kosmetyki z retinolem za bezpieczne w badanych stężeniach, ale główne źródło witaminy A to dieta, a łączna ilość z wielu kosmetyków jest znaczna. Warto nie łączyć wielu takich produktów z suplementami.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_199.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Eter monoetylowy glikolu dietylenowego (DEGEE)",
+    "aliases": [
+      "Ethoxydiglycol",
+      "DEGEE",
+      "Diethylene Glycol Monoethyl Ether"
+    ],
+    "type": "cosmetic",
+    "level": "ok",
+    "reason": "Rozpuszczalnik. SCCS uznał, że w dopuszczonych stężeniach (np. do 2,6% w większości produktów) nie stanowi zagrożenia.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_119.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Klimbazol",
+    "aliases": [
+      "Climbazole",
+      "klimbazol"
+    ],
+    "type": "cosmetic",
+    "level": "ok",
+    "reason": "Konserwant i składnik przeciwłupieżowy. SCCS uznał, że w stężeniu do 0,5% nie stanowi zagrożenia.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_120.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Kwas tioglikolowy",
+    "aliases": [
+      "Thioglycolic Acid",
+      "Ammonium Thioglycolate",
+      "Potassium Thioglycolate",
+      "Calcium Thioglycolate",
+      "Sodium Thioglycolate"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Składnik kremów do depilacji i trwałej. SCCS: bezpieczny przy stosowaniu zgodnie z instrukcją – nie codziennie i nie na dużych powierzchniach; drażni oczy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_141.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Hydrolizowane proteiny pszenicy",
+    "aliases": [
+      "Hydrolyzed Wheat Protein",
+      "Hydrolysed Wheat Protein",
+      "hydrolizowane proteiny pszenicy"
+    ],
+    "type": "cosmetic",
+    "level": "ok",
+    "reason": "Składnik pielęgnujący. SCCS ocenił ryzyko uczulenia jako niskie, choć w Japonii zdarzyła się fala uczuleń po jednym konkretnym mydle.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_160.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Olej arachidowy",
+    "aliases": [
+      "Arachis Hypogaea Oil",
+      "Peanut Oil",
+      "olej arachidowy",
+      "olej z orzeszków ziemnych"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Olej z orzeszków ziemnych. SCCS podkreśla, że nie ma znanego bezpiecznego poziomu kontaktu ze skórą dla osób uczulonych na orzeszki ziemne.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_155.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "HICC (Lyral)",
+    "aliases": [
+      "Hydroxyisohexyl 3-Cyclohexene Carboxaldehyde",
+      "HICC",
+      "Lyral"
+    ],
+    "type": "cosmetic",
+    "level": "avoid",
+    "reason": "Substancja zapachowa, która wywołała bardzo wiele uczuleń. SCCS uznał, że nie powinna być stosowana w produktach dla konsumentów, nawet w małych stężeniach.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Atranol i chloroatranol",
+    "aliases": [
+      "Atranol",
+      "Chloroatranol"
+    ],
+    "type": "cosmetic",
+    "level": "avoid",
+    "reason": "Silnie uczulające składniki ekstraktów z mchu dębowego i drzewnego. SCCS uznał ich obecność w kosmetykach za niebezpieczną.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Mech dębowy i drzewny (ekstrakty)",
+    "aliases": [
+      "Evernia Prunastri Extract",
+      "Evernia Furfuracea Extract",
+      "Oakmoss Extract",
+      "Treemoss Extract"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Naturalne ekstrakty zapachowe. SCCS odnotował utrzymujące się częste uczulenia na nie u osób z wypryskiem kontaktowym.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Cynamonian etyloheksylu (EHMC)",
+    "aliases": [
+      "Ethylhexyl Methoxycinnamate",
+      "EHMC",
+      "Octinoxate",
+      "Octyl Methoxycinnamate"
+    ],
+    "type": "cosmetic",
+    "level": "ok",
+    "reason": "Filtr UV. SCCS zauważył słabe działanie hormonalne, ale uznał go za bezpieczny do 10% w kosmetykach z filtrem, także dla dzieci.",
+    "source_url": "https://health.ec.europa.eu/publications/sccs-opinion-ethylhexyl-methoxycinnamate-ehmc-cas-no-5466-77-383834-59-7-ec-no-226-775-7629-661-9_en",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "BHA (butylohydroksyanizol)",
+    "aliases": [
+      "BHA",
+      "Butylated Hydroxyanisole",
+      "butylohydroksyanizol"
+    ],
+    "type": "cosmetic",
+    "level": "ok",
+    "reason": "Przeciwutleniacz. SCCS, biorąc pod uwagę obawy o wpływ na hormony, uznał go za bezpieczny w kosmetykach do 0,07%.",
+    "source_url": "https://health.ec.europa.eu/publications/sccs-scientific-advice-butylated-hydroxyanisole-bha_en",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Limonen",
+    "aliases": [
+      "Limonene",
+      "d-Limonene",
+      "limonen"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Linalol",
+    "aliases": [
+      "Linalool",
+      "linalol"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Cytronelol",
+    "aliases": [
+      "Citronellol",
+      "cytronelol"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Geraniol",
+    "aliases": [
+      "Geraniol"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Eugenol",
+    "aliases": [
+      "Eugenol"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Izoeugenol",
+    "aliases": [
+      "Isoeugenol",
+      "izoeugenol"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Aldehyd cynamonowy",
+    "aliases": [
+      "Cinnamal",
+      "Cinnamaldehyde",
+      "aldehyd cynamonowy"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Alkohol cynamonowy",
+    "aliases": [
+      "Cinnamyl Alcohol",
+      "alkohol cynamonowy"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Kumaryna",
+    "aliases": [
+      "Coumarin",
+      "kumaryna"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Cytral",
+    "aliases": [
+      "Citral",
+      "cytral"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Hydroksycytronellal",
+    "aliases": [
+      "Hydroxycitronellal"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Alkohol benzylowy",
+    "aliases": [
+      "Benzyl Alcohol",
+      "alkohol benzylowy"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Salicylan benzylu",
+    "aliases": [
+      "Benzyl Salicylate",
+      "salicylan benzylu"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Benzoesan benzylu",
+    "aliases": [
+      "Benzyl Benzoate",
+      "benzoesan benzylu"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Heksylocynamal",
+    "aliases": [
+      "Hexyl Cinnamal",
+      "Hexyl Cinnamaldehyde"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Amylocynamal",
+    "aliases": [
+      "Amyl Cinnamal",
+      "Amylcinnamaldehyde"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Farnezol",
+    "aliases": [
+      "Farnesol",
+      "farnezol"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  },
+  {
+    "name": "Alfa-izometylojonon",
+    "aliases": [
+      "Alpha-Isomethyl Ionone"
+    ],
+    "type": "cosmetic",
+    "level": "limit",
+    "reason": "Substancja zapachowa z listy 26 alergenów zapachowych, które według komitetu naukowego UE (SCCS) mogą uczulać skórę. W UE musi być podana na etykiecie, gdy jej stężenie przekracza 0,001% w produktach niespłukiwanych i 0,01% w spłukiwanych. Problem głównie dla osób uczulonych na zapachy.",
+    "source_url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+    "checked_date": "2026-12-25"
+  }
+]

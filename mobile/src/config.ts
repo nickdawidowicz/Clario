@@ -1,12 +1,12 @@
 // Ustawienia aplikacji w jednym miejscu.
 
 export const APP_NAME = 'Clario';
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '1.0.0';
 
 // Kontakt wysyłany w nagłówku User-Agent (Open Food Facts prosi o e-mail lub stronę,
 // żeby mogli się odezwać, gdy aplikacja robi coś złego).
-// TODO: wpisz swój adres kontaktowy przed wydaniem aplikacji.
-export const CONTACT = 'kontakt-do-uzupelnienia';
+// Adres projektu (zamiast prywatnego e-maila). Możesz tu wpisać osobny e-mail dla aplikacji.
+export const CONTACT = 'https://github.com/nickdawidowicz/Clario';
 
 // Np. "Clario/0.1.0 (kontakt@example.com)"
 export const USER_AGENT = `${APP_NAME}/${APP_VERSION} (${CONTACT})`;
