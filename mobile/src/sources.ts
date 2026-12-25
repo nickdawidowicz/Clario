@@ -29,6 +29,7 @@ export type Product = {
   brand: string | null;
   type: ProductType;
   ingredientsText: string | null; // null = brak składu w bazie -> zaproponuj zdjęcie
+  additiveTags?: string[]; // dodatki rozpoznane przez Open Food Facts, np. ["E330", "E471"]
   nutriments: Nutriments | null; // tylko dla jedzenia
   novaGroup: number | null; // 1–4, tylko dla jedzenia
   imageUrl: string | null;
@@ -69,6 +70,8 @@ const FIELDS = [
   'brands',
   'ingredients_text',
   'ingredients_text_pl',
+  'ingredients_text_en',
+  'additives_tags',
   'nutriments',
   'nova_group',
   'image_front_url',
@@ -127,6 +130,14 @@ function toText(value: unknown): string | null {
   return text === '' ? null : text;
 }
 
+// ["en:e330", "en:e471"] -> ["E330", "E471"]
+function additiveCodes(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((t): t is string => typeof t === 'string' && /^en:e\d{3,4}[a-z]*$/.test(t))
+    .map((t) => 'E' + t.slice(4));
+}
+
 export function parseProduct(db: Database, code: string, data: any): Product {
   const p = data.product ?? {};
   const n = p.nutriments;
@@ -151,7 +162,8 @@ export function parseProduct(db: Database, code: string, data: any): Product {
     name: toText(p.product_name_pl) ?? toText(p.product_name),
     brand: toText(p.brands),
     type: db.type,
-    ingredientsText: toText(p.ingredients_text_pl) ?? toText(p.ingredients_text),
+    ingredientsText: toText(p.ingredients_text_pl) ?? toText(p.ingredients_text) ?? toText(p.ingredients_text_en),
+    additiveTags: additiveCodes(p.additives_tags),
     nutriments,
     novaGroup: db.type === 'food' && nova !== null && nova >= 1 && nova <= 4 ? nova : null,
     imageUrl: toText(p.image_front_url),

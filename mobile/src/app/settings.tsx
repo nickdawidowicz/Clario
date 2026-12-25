@@ -151,7 +151,10 @@ export default function SettingsScreen() {
       </Text>
       <Text style={{ marginTop: 8 }}>
         Oceny składników: EFSA, WHO, JECFA (FAO/WHO), przepisy UE, CosIng i opinie SCCS – źródło jest przy każdym
-        składniku. Progi cukru, soli i tłuszczów: wytyczne FSA (Wielka Brytania); błonnik i białko: rozporządzenie UE
+        składniku. Słownik wbudowany w aplikację: ponad 22 tys. składników kosmetycznych z unijnej bazy{' '}
+        {link('https://ec.europa.eu/growth/tools-databases/cosing/', 'CosIng')} (funkcja, zakazy i ograniczenia z
+        załączników rozporządzenia 1223/2009) oraz dodatki E z ocenami EFSA – z taksonomii Open Beauty Facts i Open
+        Food Facts (ODbL). Progi cukru, soli i tłuszczów: wytyczne FSA (Wielka Brytania); błonnik i białko: rozporządzenie UE
         1924/2006.
       </Text>
 

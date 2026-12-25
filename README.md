@@ -26,14 +26,18 @@ npm run live-check     # prawdziwe zapytania do obu baz
 npm run live-check -- 5900017078731   # własny kod kreskowy
 npm start              # aplikacja w Expo Go (kod QR)
 python3 ../tools/check_ingredients.py   # sprawdzenie słownika składników
+python3 ../tools/build_dictionary.py    # odświeżenie dużego słownika (CosIng + EFSA), potrzebny internet
 ```
 
 ## Ekrany
 
 1. **Skaner** – aparat czyta kod kreskowy; można też wpisać kod, zrobić zdjęcie składu albo wpisać skład.
-2. **Skład** – zdjęcie → rozpoznany tekst, który **trzeba sprawdzić i poprawić** przed oceną; albo wpisanie ręczne.
-3. **Wynik** – ocena 0–100 i kolor, „za co punkty” (dotknij → źródło progu), składniki
-   (dotknij → „dlaczego” i źródło), „Popraw skład”, źródło danych i licencja ODbL.
+2. **Skład** – zdjęcie → aplikacja sama wycina skład z całej etykiety (od „Składniki:” do np. „Wartość
+   odżywcza”); tekst **trzeba sprawdzić i poprawić** przed oceną. Długi skład można zrobić w kilku zdjęciach
+   („Dodaj kolejne zdjęcie”). Dla jedzenia można przepisać wartości odżywcze z tabeli – wtedy jest pełna ocena.
+3. **Wynik** – ocena 0–100 i kolor, karta **„Na co uważać”** (składniki z zastrzeżeniami i dlaczego),
+   „za co punkty” (dotknij → wyjaśnienie i źródło), składniki z funkcją (np. „konserwant”) i oceną
+   (dotknij → pełne wyjaśnienie i źródło), „Popraw skład”, źródło danych i licencja ODbL.
 4. **Historia** – zapisana tylko na telefonie; otwiera wynik także bez internetu.
 5. **Ustawienia i dane** – moje alergeny, eksport/import JSON, prywatność, źródła.
 
@@ -84,6 +88,24 @@ cd android && ./gradlew assembleRelease   # APK: app/build/outputs/apk/release/a
 ./gradlew bundleRelease                   # AAB: app/build/outputs/bundle/release/app-release.aab
 ```
 
+## Słownik składników
+
+Trzy warstwy (pierwsza wygrywa, przy różnych ocenach pokazujemy obie i bierzemy surowszą):
+
+1. **Ręcznie sprawdzone wpisy** – `mobile/src/data/ingredients-*.json` (79 wpisów, źródła: EFSA, WHO/JECFA,
+   przepisy UE, opinie SCCS). Format i zasady: [mobile/src/data/README.md](mobile/src/data/README.md).
+2. **Kosmetyki z CosIng** – ponad 22 tys. nazw INCI z funkcją po polsku i poziomem z załączników
+   rozporządzenia 1223/2009: zał. II (zakazane) → „lepiej unikać”, zał. III/V (ograniczenia, konserwanty) →
+   „uwaga”, pozostałe → „bez zastrzeżeń” (= brak zakazu i ograniczeń w CosIng). Link do karty w CosIng.
+3. **Jedzenie z Open Food Facts** – 724 dodatki E (polska nazwa, funkcja) z oceną EFSA: wysokie ryzyko
+   przekroczenia ADI → „ograniczać”, umiarkowane → „uwaga”, brak → „bez zastrzeżeń”; każdy link DOI do opinii
+   EFSA sprawdzony w doi.org. Do tego ~1900 zwykłych składników (rozpoznane, bez oceny).
+
+Warstwy 2 i 3 generuje `tools/build_dictionary.py` (pliki `generated-*.json`, nie edytować ręcznie).
+Szukanie wybacza brak polskich znaków, łapie najdłuższy fragment nazwy („olej palmowy utwardzony” → „olej
+palmowy”) i literówki z OCR (1–2 litery, oznaczone w aplikacji). Dodatki rozpoznane przez Open Food Facts,
+których nie ma w tekście składu (np. skład po angielsku), są dopisywane do listy.
+
 ## Ocena 0–100 (`mobile/src/scoring.ts`, liczby w `mobile/src/scoring-config.ts`)
 
 - **Jedzenie z bazy** (są cukry, sól i tłuszcze nasycone): start 100.
@@ -91,12 +113,13 @@ cd android && ./gradlew assembleRelease   # APK: app/build/outputs/apk/release/a
     Tłuszcze nasycone > 1,5 g: −10, > 5 g: −20. Progi z brytyjskich wytycznych „świateł”
     (FSA, Annex 3, Table 2).
   - NOVA 4 (ultraprzetworzone): −15.
-  - Składnik ze słownika: `limit` −5, `avoid` −15 (każdy raz, razem najwyżej −50).
+  - Składnik ze słownika: `note` (uwaga) −2, `limit` −5, `avoid` −15 (każdy raz, razem najwyżej −50).
   - Plusy (razem najwyżej +10): błonnik ≥ 3 g/100 g +3, ≥ 6 g +5; białko ≥ 12% energii +3,
     ≥ 20% +5. Progi jak w oświadczeniach żywieniowych UE (rozporządzenie 1924/2006).
 - **Kosmetyki, zdjęcie składu, jedzenie bez wartości odżywczych**: tylko składniki
-  (`limit` −5, `avoid` −15), oznaczone jako **ocena częściowa**.
-- **„Za mało danych”**: brak składu albo słownik zna mniej niż 30% składników.
+  (`note` −2, `limit` −5, `avoid` −15), oznaczone jako **ocena częściowa**. Jedzenie ze zdjęcia z wpisanymi
+  wartościami odżywczymi dostaje pełną ocenę.
+- **„Za mało danych”**: brak składu albo ocenę ma mniej niż 30% składników.
 - Kolory: ≥ 75 zielony, ≥ 50 żółty, ≥ 25 pomarańczowy, poniżej czerwony.
 - Każda odjęta i dodana pozycja jest pokazywana z powodem i źródłem.
 - Nieznany składnik = „brak oceny”, nigdy „bezpieczny”.
@@ -123,6 +146,7 @@ mobile/                   aplikacja Expo (TypeScript)
   src/__tests__/          testy Jest
   scripts/live-check.ts   sprawdzenie na żywo
 tools/check_ingredients.py  sprawdza pola słownika (Python)
+tools/build_dictionary.py   buduje duży słownik z CosIng i Open Food Facts (Python)
 docs/                     polityka prywatności, instrukcja wydania
 ```
 
@@ -150,6 +174,8 @@ docs/                     polityka prywatności, instrukcja wydania
 3. ✅ Ekran skanera i wyniku – do sprawdzenia na telefonie
 4. ✅ Zdjęcie składu i OCR (ML Kit) + poprawianie tekstu – działa tylko w APK, nie w Expo Go
 5. ✅ Historia (SQLite), eksport/import, brak internetu
+5a. ✅ Wersja 1.1.0: słownik CosIng (22 tys.) + dodatki E z EFSA, wycinanie składu ze zdjęcia, kilka zdjęć,
+   literówki OCR, karta „Na co uważać”, wartości odżywcze wpisywane ręcznie, latarka w skanerze
 6. ✅ Podpisany APK i AAB budowane lokalnie, polityka prywatności, materiały do Google Play,
    zamknięty test (min. 12 testerów przez 14 dni)
 7. Wersja iOS

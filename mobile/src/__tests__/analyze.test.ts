@@ -1,10 +1,10 @@
 // Testy całości (skład -> ocena) na PRAWDZIWYM słowniku z src/data/.
 
 import { analyzeProduct, analyzeText } from '../analyze';
-import { ALL_ENTRIES } from '../ingredients';
+import { CURATED_ENTRIES } from '../ingredients';
 import type { Product } from '../sources';
 
-const hasFood = ALL_ENTRIES.some((e) => e.type === 'food');
+const hasFood = CURATED_ENTRIES.some((e) => e.type === 'food');
 const foodTest = hasFood ? test : test.skip;
 
 foodTest('polski skład jedzenia: rozpoznaje dodatki z numerami E i nazwami', () => {

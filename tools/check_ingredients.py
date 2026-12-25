@@ -17,7 +17,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "mobile" / "src" / "data"
 FILES = ["ingredients-food.json", "ingredients-cosmetic.json"]
 
 REQUIRED_FIELDS = ["name", "aliases", "type", "level", "reason", "source_url", "checked_date"]
-LEVELS = ["ok", "limit", "avoid"]
+LEVELS = ["ok", "note", "limit", "avoid"]
 TYPES = ["food", "cosmetic"]
 
 

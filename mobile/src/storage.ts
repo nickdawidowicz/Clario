@@ -1,7 +1,7 @@
 // Zapisywanie i czytanie danych z lokalnej bazy (historia, poprawki, ustawienia, cache).
 
 import type { Db } from './db';
-import type { Product, ProductType } from './sources';
+import type { Nutriments, Product, ProductType } from './sources';
 
 export type Scan = {
   uid: string;
@@ -45,10 +45,12 @@ export async function getScan(db: Db, uid: string): Promise<Scan | null> {
 
 export async function deleteScan(db: Db, uid: string): Promise<void> {
   await db.runAsync('DELETE FROM scans WHERE uid = ?', [uid]);
+  await db.runAsync('DELETE FROM settings WHERE key = ?', [nutrimentsKey({ uid })]);
 }
 
 export async function clearHistory(db: Db): Promise<void> {
   await db.runAsync('DELETE FROM scans');
+  await db.runAsync("DELETE FROM settings WHERE key LIKE 'nutriments:scan:%'");
 }
 
 // ---------- Poprawione składy ----------
@@ -88,6 +90,50 @@ export async function setSetting(db: Db, key: string, value: string): Promise<vo
 export async function listSettings(db: Db): Promise<Record<string, string>> {
   const rows = await db.getAllAsync<{ key: string; value: string }>('SELECT key, value FROM settings');
   return Object.fromEntries(rows.map((r) => [r.key, r.value]));
+}
+
+// ---------- Wartości odżywcze wpisane przez użytkownika ----------
+// Trzymamy je w ustawieniach (więc trafiają też do eksportu):
+// "nutriments:<kod>" dla produktu z kodem, "nutriments:scan:<uid>" dla składu bez kodu.
+
+export function nutrimentsKey(where: { code?: string | null; uid?: string }): string {
+  return where.code ? `nutriments:${where.code}` : `nutriments:scan:${where.uid}`;
+}
+
+const NUTRIMENT_KEYS = ['sugars', 'salt', 'saturatedFat', 'fiber', 'proteins', 'energyKcal'] as const;
+
+// Odczytuje zapisane wartości; błędny zapis -> null.
+export function parseNutriments(json: string | null): Nutriments | null {
+  if (!json) return null;
+  try {
+    const data = JSON.parse(json);
+    const result = {} as Nutriments;
+    for (const key of NUTRIMENT_KEYS) {
+      const v = data?.[key];
+      result[key] = typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
+    }
+    return NUTRIMENT_KEYS.some((k) => result[k] !== null) ? result : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function getUserNutriments(db: Db, where: { code?: string | null; uid?: string }): Promise<Nutriments | null> {
+  return parseNutriments(await getSetting(db, nutrimentsKey(where)));
+}
+
+// null albo same puste wartości -> usuwa zapis.
+export async function saveUserNutriments(
+  db: Db,
+  where: { code?: string | null; uid?: string },
+  n: Nutriments | null,
+): Promise<void> {
+  const key = nutrimentsKey(where);
+  if (!n || NUTRIMENT_KEYS.every((k) => n[k] === null)) {
+    await db.runAsync('DELETE FROM settings WHERE key = ?', [key]);
+  } else {
+    await setSetting(db, key, JSON.stringify(n));
+  }
 }
 
 // ---------- Pamięć podręczna produktów ----------
