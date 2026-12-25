@@ -48,13 +48,17 @@ skład, INCI, E-numery, dodatki do żywności, kosmetyki, alergeny, skaner kodó
 
 ## Zrzuty ekranu (min. 2, najlepiej 4–6)
 
-Zrób je na telefonie z zainstalowanym APK (przycisk zasilania + ściszanie):
-1. Skaner z aparatem.
-2. Wynik jedzenia z oceną i listą „za co punkty” (np. słodycze).
-3. Rozwinięty składnik z wyjaśnieniem i źródłem.
-4. Ostrzeżenie o alergenie (zaznacz np. „Mleko” w Ustawieniach).
-5. Poprawianie tekstu po zdjęciu składu.
-6. Historia.
+Gotowe zrzuty 1080×1920 są w folderze `zrzuty/` (zrobione z prawdziwego kodu aplikacji 1.1.0 w wersji
+przeglądarkowej, z przykładowym składem – bez nazw i logo cudzych marek):
+1. `1-skaner.png` – skaner kodów
+2. `2-sklad.png` – wpisany/poprawiony skład i wartości odżywcze
+3. `3-wynik-jedzenie.png` – ocena i karta „Na co uważać”
+4. `4-punkty.png` – za co odjęto punkty
+5. `5-wynik-kosmetyk.png` – kosmetyk: ocena i ostrzeżenia
+6. `6-skladniki.png` – składnik z funkcją, wyjaśnieniem i źródłem (CosIng)
+7. `7-historia.png` – historia
+
+Do sklepu wystarczy wybrać 4–6. Możesz je też zastąpić zrzutami z telefonu (zasilanie + ściszanie).
 
 Wymagania Google: PNG lub JPEG, proporcje od 16:9 do 9:16, bok od 320 do 3840 px.
 
@@ -62,6 +66,7 @@ Wymagania Google: PNG lub JPEG, proporcje od 16:9 do 9:16, bok od 320 do 3840 px
 
 - `ikona-512.png` – ikona aplikacji 512×512
 - `grafika-1024x500.png` – grafika promocyjna (feature graphic)
+- `zrzuty/` – zrzuty ekranu telefonu 1080×1920
 
 ## Dane kontaktowe w sklepie
 

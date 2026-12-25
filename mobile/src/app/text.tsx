@@ -189,7 +189,8 @@ export default function TextScreen() {
         </Text>
       ) : (
         <Text style={[styles.muted, { marginTop: 6 }]}>
-          W Expo Go zdjęcie składu nie działa – wpisz albo wklej skład poniżej.
+          Zdjęcie składu działa w zainstalowanej aplikacji (APK), nie w Expo Go ani w przeglądarce – wpisz albo wklej
+          skład poniżej.
         </Text>
       )}
 

@@ -1,7 +1,7 @@
 // Ustawienia aplikacji w jednym miejscu.
 
 export const APP_NAME = 'Clario';
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.1.1';
 
 // Hasło aplikacji (ekran główny, ustawienia, grafika do sklepu).
 export const TAGLINE = 'Twoja zdrowa baza jedzenia i kosmetyków';
