@@ -237,7 +237,7 @@ export default function ResultScreen() {
   return (
     <ScrollView contentContainerStyle={styles.screen}>
       {offlineDate && (
-        <Text style={[styles.card, { marginTop: 0, color: COLORS.limit }]}>
+        <Text style={[styles.card, { marginTop: 0, color: COLORS.note }]}>
           Brak internetu – pokazuję dane zapisane {formatDate(offlineDate)}.
         </Text>
       )}
