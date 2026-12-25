@@ -17,11 +17,18 @@ export const COLORS = {
   link: '#1565c0',
   error: '#b00020',
   ok: '#2e7d32',
-  note: '#b8860b',
-  limit: '#ef6c00',
-  avoid: '#c62828',
+  note: '#a66b00',
+  limit: '#d32f2f',
+  avoid: '#b71c1c',
   unknown: '#9e9e9e',
+  redBg: '#ffebee', // tło składników szkodliwych / do ograniczenia
+  amberBg: '#fff8e1', // tło składników z uwagą
 };
+
+// Szkodliwe albo do ograniczenia -> na czerwono.
+export function isHarmful(level: Level | null | undefined): boolean {
+  return level === 'limit' || level === 'avoid';
+}
 
 // Baza z expo-sqlite pasuje do naszego typu Db.
 export function useDb(): Db {
@@ -142,12 +149,25 @@ export function IngredientRow({ ingredient }: { ingredient: ParsedIngredient }) 
   const [open, setOpen] = useState(false);
   const e = ingredient.entry;
   const color = levelColor(e);
-  const warn = !!e && (e.level === 'note' || e.level === 'limit' || e.level === 'avoid');
+  const harmful = isHarmful(e?.level);
+  const note = e?.level === 'note';
+  const box = harmful
+    ? { backgroundColor: COLORS.redBg, borderLeftWidth: 5, borderLeftColor: color, paddingHorizontal: 10, borderRadius: 8, marginTop: 6 }
+    : note
+      ? { backgroundColor: COLORS.amberBg, borderLeftWidth: 5, borderLeftColor: color, paddingHorizontal: 10, borderRadius: 8, marginTop: 6 }
+      : null;
   return (
-    <Pressable onPress={() => setOpen(!open)} style={styles.row} accessibilityHint="Dotknij, aby zobaczyć wyjaśnienie i źródło">
+    <Pressable
+      onPress={() => setOpen(!open)}
+      style={[styles.row, box]}
+      accessibilityHint="Dotknij, aby zobaczyć wyjaśnienie i źródło"
+    >
       <View style={styles.rowTop}>
         <View style={[styles.dot, { backgroundColor: color }]} />
-        <Text style={styles.ingredientName}>{ingredient.text}</Text>
+        <Text style={[styles.ingredientName, harmful && { color, fontWeight: 'bold' }]}>
+          {harmful ? '⚠️ ' : ''}
+          {ingredient.text}
+        </Text>
         <Text style={[styles.level, { color }]}>{levelLabel(e)}</Text>
       </View>
       <View style={{ marginLeft: 20 }}>
@@ -163,11 +183,13 @@ export function IngredientRow({ ingredient }: { ingredient: ParsedIngredient }) 
           </Text>
         )}
         {ingredient.fromDatabase && <Text style={styles.muted}>wykryte przez Open Food Facts</Text>}
-        {warn && !open && (
-          <Text style={{ color: COLORS.text, marginTop: 2 }} numberOfLines={3}>
+        {(harmful || note) && !open && (
+          <Text style={{ color: COLORS.text, marginTop: 4 }}>
+            <Text style={{ fontWeight: 'bold', color }}>Dlaczego: </Text>
             {e!.reason}
           </Text>
         )}
+        {(harmful || note) && !open && <Text style={[styles.muted, { marginTop: 2 }]}>Dotknij, aby zobaczyć źródło.</Text>}
       </View>
       {open && (
         <View style={styles.why}>
@@ -185,37 +207,61 @@ export function IngredientRow({ ingredient }: { ingredient: ParsedIngredient }) 
   );
 }
 
-// Karta „Na co uważać”: składniki z poziomem „lepiej unikać”, „ograniczać” i „uwaga” – od najpoważniejszych.
+// Karty ostrzeżeń na górze wyniku:
+// czerwona – składniki szkodliwe / do ograniczenia („lepiej unikać”, „ograniczać”),
+// żółta – składniki z uwagą (np. ograniczenie prawne, ryzyko tylko przy dużym spożyciu).
 export function WarningsCard({ ingredients }: { ingredients: ParsedIngredient[] }) {
-  const order: Record<string, number> = { avoid: 0, limit: 1, note: 2 };
   const seen = new Set<IngredientEntry>();
-  const list: IngredientEntry[] = [];
+  const harmful: IngredientEntry[] = [];
+  const notes: IngredientEntry[] = [];
   for (const { entry } of ingredients) {
-    if (entry && entry.level && entry.level in order && !seen.has(entry)) {
-      seen.add(entry);
-      list.push(entry);
-    }
+    if (!entry || !entry.level || seen.has(entry)) continue;
+    seen.add(entry);
+    if (isHarmful(entry.level)) harmful.push(entry);
+    else if (entry.level === 'note') notes.push(entry);
   }
-  list.sort((a, b) => order[a.level!] - order[b.level!]);
-  if (list.length === 0) return null;
+  harmful.sort((a, b) => (a.level === 'avoid' ? 0 : 1) - (b.level === 'avoid' ? 0 : 1));
+  if (harmful.length === 0 && notes.length === 0) return null;
   return (
-    <View style={[styles.card, { borderLeftWidth: 5, borderLeftColor: levelColor(list[0]) }]}>
-      <Text style={{ fontWeight: 'bold', fontSize: 17, color: COLORS.text }}>Na co uważać ({list.length})</Text>
-      {list.map((e) => (
-        <WarningItem key={e.name} entry={e} />
-      ))}
-    </View>
+    <>
+      {harmful.length > 0 && (
+        <View style={[styles.card, { backgroundColor: COLORS.redBg, borderWidth: 2, borderColor: COLORS.limit }]}>
+          <Text style={{ fontWeight: 'bold', fontSize: 18, color: COLORS.avoid }}>
+            ⚠️ Szkodliwe lub do ograniczenia ({harmful.length})
+          </Text>
+          {harmful.map((e) => (
+            <WarningItem key={e.name} entry={e} />
+          ))}
+        </View>
+      )}
+      {notes.length > 0 && (
+        <View style={[styles.card, { backgroundColor: COLORS.amberBg, borderLeftWidth: 5, borderLeftColor: COLORS.note }]}>
+          <Text style={{ fontWeight: 'bold', fontSize: 17, color: COLORS.note }}>Warto wiedzieć ({notes.length})</Text>
+          {notes.map((e) => (
+            <WarningItem key={e.name} entry={e} />
+          ))}
+        </View>
+      )}
+    </>
   );
 }
 
 function WarningItem({ entry }: { entry: IngredientEntry }) {
   const [open, setOpen] = useState(false);
+  const color = levelColor(entry);
   return (
-    <Pressable onPress={() => setOpen(!open)} style={{ marginTop: 10 }}>
-      <Text style={{ fontWeight: 'bold', color: levelColor(entry) }}>
-        {LEVEL_TEXT[entry.level!]}: <Text style={{ color: COLORS.text }}>{entry.name}</Text>
+    <Pressable onPress={() => setOpen(!open)} style={{ marginTop: 12 }} accessibilityHint="Dotknij, aby zobaczyć źródło">
+      <Text style={{ fontWeight: 'bold', fontSize: 16, color }}>
+        {entry.name} – {LEVEL_TEXT[entry.level!]}
       </Text>
-      {open ? <EntryDetails entry={entry} /> : <Text numberOfLines={4}>{entry.reason}</Text>}
+      {open ? (
+        <EntryDetails entry={entry} />
+      ) : (
+        <Text style={{ marginTop: 2, color: COLORS.text }}>
+          <Text style={{ fontWeight: 'bold', color }}>Dlaczego: </Text>
+          {entry.reason}
+        </Text>
+      )}
     </Pressable>
   );
 }
