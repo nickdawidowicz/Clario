@@ -21,15 +21,30 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Clario używa aparatu do skanowania kodów kreskowych i zdjęć składu. Zdjęcia nie opuszczają telefonu.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
       "expo-sqlite",
-      "expo-sharing"
-    ]
+      "expo-mlkit-ocr"
+    ],
+    "scheme": "clario",
+    "experiments": {
+      "typedRoutes": false
+    }
   }
 }
