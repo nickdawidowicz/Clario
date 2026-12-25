@@ -94,12 +94,12 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Czeka, aż minie MIN_REQUEST_INTERVAL_MS od poprzedniego zapytania.
 async function waitForRateLimit(): Promise<void> {
-  const now = Date.now();
-  const waitMs = lastRequestTime + MIN_REQUEST_INTERVAL_MS - now;
-  lastRequestTime = Math.max(now, lastRequestTime + MIN_REQUEST_INTERVAL_MS);
+  const waitMs = lastRequestTime + MIN_REQUEST_INTERVAL_MS - Date.now();
   if (waitMs > 0) {
     await sleep(waitMs);
   }
+  // Zapamiętujemy FAKTYCZNY czas wysłania (nie planowany), żeby odstęp był zawsze zachowany.
+  lastRequestTime = Date.now();
 }
 
 // Tylko dla testów: zeruje licznik limitu.
