@@ -60,6 +60,42 @@ const EXTRA_ALIASES: [string, string][] = [
   ['B9', 'kwas foliowy'],
   ['D2', 'witamina D'],
   ['D3', 'witamina D'],
+  ['B5', 'kwas pantotenowy'],
+  ['witamina B5', 'kwas pantotenowy'],
+  ['B7', 'biotyna'],
+  // Bez tego „sól wapniowo-disodowa EDTA” trafiała we fragment „sól”.
+  ['sól wapniowo-disodowa EDTA', 'E385'],
+  ['wersenian wapniowo-disodowy', 'E385'],
+  ['EDTA', 'E385'],
+  ['oleina palmowa', 'olej palmowy'],
+  ['olej z nasion palmowych', 'olej palmowy'],
+  ['olej z pestek palmowych', 'olej palmowy'],
+  ['gliceryna', 'E422'],
+  ['glukonolakton', 'E575'],
+  ['glukono-delta-lakton', 'E575'],
+  ['betanina', 'E162'],
+  ['neohesperydyna DC', 'E959'],
+  ['dekstryna', 'E1400'],
+  ['dextryna', 'E1400'],
+  ['wyciąg z rozmarynu', 'E392'],
+  ['ekstrakt z rozmarynu', 'E392'],
+  ['ekstrakt rozmarynu', 'E392'],
+  ['ekstrakty przypraw', 'ekstrakt z przyprawy'],
+  ['ekstrakty z przypraw', 'ekstrakt z przyprawy'],
+  ['masa kakaowa', 'miazga kakaowa'],
+  ['aromat naturalny', 'Naturalny aromat'],
+  ['nasiona soi', 'soja'],
+  ['obrane nasiona soi', 'soja'],
+  ['natka pietruszki', 'pietruszka'],
+  ['koperek', 'koper'],
+  ['ogórki', 'ogórek'],
+  ['pestki dyni', 'nasiona dyni'],
+  ['grysik pszenny', 'kasza manna'],
+  ['fermenty mlekowe', 'Kultury bakterii'],
+  ['bakterie fermentacji kwasu mlekowego', 'Kultury bakterii'],
+  ['shea', 'masło shea'],
+  ['ziarna sezamu', 'sezam'],
+  ['nasiona sezamu', 'sezam'],
 ];
 
 export function normalize(text: string): string {
@@ -312,6 +348,64 @@ export function editDistance(a: string, b: string, max: number): number {
   return prev[b.length];
 }
 
+// Polska odmiana (liczba mnoga, inny rodzaj): „aromaty naturalne” -> „aromat naturalny”, „figi” -> „figa”.
+// Zmieniamy tylko końcówki słów od 4 liter, najwyżej w 3-wyrazowej nazwie (do 64 prób).
+function endings(word: string): string[] {
+  if (word.length < 4) return [word];
+  const stem = word.slice(0, -1);
+  if (word.endsWith('ow')) return [word, word.slice(0, -2)];
+  switch (word[word.length - 1]) {
+    case 'y':
+      return [word, stem, stem + 'a'];
+    case 'i':
+      return [word, stem + 'a', stem];
+    case 'e':
+      return [word, stem + 'y', stem + 'a', stem + 'o', stem];
+    case 'a':
+      return [word, stem + 'o', stem + 'y'];
+    default:
+      return [word];
+  }
+}
+
+function inflected(text: string, dict: Dictionary): IngredientEntry | undefined {
+  const words = text.split(' ');
+  if (words.length > 3) return undefined;
+  let variants = [''];
+  for (const word of words) {
+    variants = variants.flatMap((v) => endings(word).map((e) => (v ? `${v} ${e}` : e)));
+  }
+  for (const v of variants) {
+    const found = dict.byAlias.get(v);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+// Liczniki znaków a–z, 0–9 i spacji (do szybkiego odrzucania kandydatów na literówkę).
+function letterCounts(text: string): Int16Array {
+  const counts = new Int16Array(37);
+  for (let i = 0; i < text.length; i++) counts[charSlot(text.charCodeAt(i))]++;
+  return counts;
+}
+function charSlot(code: number): number {
+  if (code >= 97 && code <= 122) return code - 97;
+  if (code >= 48 && code <= 57) return code - 22;
+  return 36;
+}
+const diffBuffer = new Int16Array(37);
+function closeLetters(hist: Int16Array, key: string, limit: number): boolean {
+  diffBuffer.set(hist);
+  for (let i = 0; i < key.length; i++) diffBuffer[charSlot(key.charCodeAt(i))]--;
+  let sum = 0;
+  for (let i = 0; i < 37; i++) {
+    const v = diffBuffer[i];
+    sum += v < 0 ? -v : v;
+    if (sum > limit) return false;
+  }
+  return true;
+}
+
 // Szuka wpisu dla jednego składnika, np. "emulgator lecytyny (soja)".
 // 1. Dokładne dopasowanie całej nazwy.
 // 2. Najdłuższy fragment (całe słowa), który jest nazwą ze słownika: "olej palmowy utwardzony" -> "olej palmowy".
@@ -321,7 +415,7 @@ export function matchIngredient(ingredient: string, dict: Dictionary): Match | n
   const text = normalize(ingredient);
   if (text === '') return null;
 
-  const exact = dict.byAlias.get(text);
+  const exact = dict.byAlias.get(text) ?? inflected(text, dict);
   if (exact) return { entry: exact, fuzzy: false };
 
   // Fragmenty nazwy (całe słowa). Wygrywa najpoważniejszy poziom, przy remisie – najdłuższy fragment:
@@ -341,9 +435,12 @@ export function matchIngredient(ingredient: string, dict: Dictionary): Match | n
   // Nie przy numerach (CI 77891 i CI 77491 to różne barwniki), ale pojedyncza cyfra w słowie to zwykle błąd OCR (0 zamiast o).
   if (text.length >= 6 && !/\d{2,}/.test(text)) {
     const max = text.length >= 15 ? 2 : 1;
+    const hist = letterCounts(text);
     let best: { key: string; d: number } | null = null;
     for (let len = text.length - max; len <= text.length + max; len++) {
       for (const key of dict.byLength.get(len) ?? []) {
+        // Szybkie odrzucenie: każda zmiana litery zmienia licznik liter najwyżej o 2.
+        if (!closeLetters(hist, key, 2 * max)) continue;
         const d = editDistance(text, key, max);
         if (d <= max && (!best || d < best.d)) best = { key, d };
       }

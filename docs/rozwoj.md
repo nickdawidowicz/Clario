@@ -17,6 +17,7 @@ npm test               # testy jednostkowe (bez internetu)
 npm run typecheck      # sprawdzenie typów TypeScript
 npm run live-check     # prawdziwe zapytania do obu baz
 npm run live-check -- 5900017078731   # własny kod kreskowy
+npm run corpus-check -- /tmp/korpus   # duży test na zapisanych wynikach wyszukiwarki OFF/OBF (opis w pliku)
 npm start              # aplikacja w Expo Go (kod QR)
 python3 ../tools/check_ingredients.py   # sprawdzenie słownika składników
 python3 ../tools/build_dictionary.py    # odświeżenie dużego słownika (CosIng + EFSA), potrzebny internet
@@ -86,9 +87,10 @@ których nie ma w tekście składu (np. skład po angielsku), są dopisywane do 
 ## Ocena 0–100 (`mobile/src/scoring.ts`, liczby w `mobile/src/scoring-config.ts`)
 
 - **Jedzenie z bazy** (są cukry, sól i tłuszcze nasycone): start 100.
-  - Cukry > 5 g/100 g: −10, > 22,5 g: −20. Sól > 0,3 g: −10, > 1,5 g: −20.
-    Tłuszcze nasycone > 1,5 g: −10, > 5 g: −20. Progi z brytyjskich wytycznych „świateł”
-    (FSA, Annex 3, Table 2).
+  - Cukry > 5 g/100 g: −10, > 22,5 g: −20, > 45 g: −35. Sól > 0,3 g: −10, > 1,5 g: −20, > 3 g: −35.
+    Tłuszcze nasycone > 1,5 g: −10, > 5 g: −20, > 10 g: −35. Progi „średnio” i „dużo” z brytyjskich wytycznych „świateł”
+    (FSA, Annex 3, Table 2); „bardzo dużo” (dwa razy próg „dużo”) to nasz próg – bez niego czysty cukier
+    albo sos sojowy dostawały kolor „dobrze”.
   - NOVA 4 (ultraprzetworzone): −15.
   - Składnik ze słownika: `note` (uwaga) −2, `limit` −5, `avoid` −15 (każdy raz, razem najwyżej −50).
     Cukier, syrop glukozowo-fruktozowy i sól nie są tu liczone drugi raz (już są w wartościach odżywczych).
@@ -123,6 +125,7 @@ mobile/                   aplikacja Expo (TypeScript)
   src/backup.ts           eksport/import JSON (z numerem wersji formatu)
   src/__tests__/          testy Jest
   scripts/live-check.ts   sprawdzenie na żywo
+  scripts/corpus-check.ts test na setkach prawdziwych produktów (alergeny, podział składu, ocena)
 tools/check_ingredients.py  sprawdza pola słownika (Python)
 tools/build_dictionary.py   buduje duży słownik z CosIng i Open Food Facts (Python)
 docs/                     polityka prywatności, instrukcja wydania

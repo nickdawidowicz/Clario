@@ -10,10 +10,14 @@ export const SCORING = {
   // znakowania „świateł” (Annex 3, Table 2, s. 19). Punkty za przekroczenie to nasz wybór.
   nutrientsSource:
     'https://assets.publishing.service.gov.uk/media/5a80cd03ed915d74e33fc7c5/FoP_Nutrition_labelling_UK_guidance.pdf',
+  // „Bardzo dużo” (> veryHigh, dwa razy próg „dużo”) to nasz dodatkowy próg: bez niego czysty cukier, miód,
+  // masło czy sos sojowy (jedna wartość wielokrotnie ponad normę) dostawały 80+ i kolor „dobrze”.
   nutrients: {
-    sugars: { label: 'Cukry', medium: 5, high: 22.5, mediumPoints: 10, highPoints: 20 },
-    salt: { label: 'Sól', medium: 0.3, high: 1.5, mediumPoints: 10, highPoints: 20 },
-    saturatedFat: { label: 'Tłuszcze nasycone', medium: 1.5, high: 5, mediumPoints: 10, highPoints: 20 },
+    sugars: { label: 'Cukry', medium: 5, high: 22.5, veryHigh: 45, mediumPoints: 10, highPoints: 20, veryHighPoints: 35 },
+    salt: { label: 'Sól', medium: 0.3, high: 1.5, veryHigh: 3, mediumPoints: 10, highPoints: 20, veryHighPoints: 35 },
+    saturatedFat: {
+      label: 'Tłuszcze nasycone', medium: 1.5, high: 5, veryHigh: 10, mediumPoints: 10, highPoints: 20, veryHighPoints: 35,
+    },
   },
 
   // Żywność ultraprzetworzona (NOVA 4, klasyfikacja z Open Food Facts).

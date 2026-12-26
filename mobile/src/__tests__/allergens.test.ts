@@ -27,6 +27,21 @@ test('masło kakaowe, mleko kokosowe i kwas mlekowy to nie mleko', () => {
   expect(ids('masło kakaowe, mleko kokosowe, kwas mlekowy, mleczan wapnia')).toEqual([]);
 });
 
+test('soja w dopełniaczu („z soi”, „ziarno soi”)', () => {
+  expect(detectAllergens('emulgator: lecytyny (z soi)').map((h) => h.id)).toEqual(['soy']);
+  expect(detectAllergens('woda, ziarno soi, sól').map((h) => h.id)).toEqual(['soy']);
+});
+
+test('ryboflawina i rybonukleotydy to nie ryba, orzech kokosowy to nie orzech', () => {
+  expect(detectAllergens('ryboflawina, 5′-rybonukleotydy disodowe, wiórki z orzecha kokosowego')).toEqual([]);
+  expect(detectAllergens('filet z mintaja').map((h) => h.id)).toEqual(['fish']);
+});
+
+test('masło orzechowe: orzechy tak, mleko nie', () => {
+  expect(detectAllergens('masło orzechowe 30%').map((h) => h.id)).toEqual(['nuts']);
+  expect(detectAllergens('serek twarogowy, maślanka').map((h) => h.id)).toEqual(['milk']);
+});
+
 test('siarczyny po numerze E', () => {
   expect(ids('wino, E 220')).toEqual(['sulphites']);
 });
