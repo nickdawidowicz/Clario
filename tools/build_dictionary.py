@@ -120,6 +120,16 @@ EXTRA_PLAIN = [
     ["błonnik", ["błonnik pokarmowy", "błonnik roślinny", "fibre", "fiber"], "błonnik"],
     ["zioła", ["zioła prowansalskie", "herbs"], "przyprawy"],
     ["imbir", ["korzeń imbiru", "ginger"], "przyprawy"],
+    ["białka mleka", ["białko mleka", "białka mleka w proszku", "milk proteins", "milk protein"], "nabiał"],
+    ["owies", ["ziarno owsa", "oats"], "zboża"],
+    ["ziarno soi", ["ziarna soi", "soja", "soybeans"], "rośliny strączkowe"],
+    ["witamina B1", ["B1", "tiamina"], "witaminy"],
+    ["witamina B2", ["B2"], "witaminy"],
+    ["witamina B6", ["B6"], "witaminy"],
+    ["witamina B9", ["B9", "kwas foliowy"], "witaminy"],
+    ["witamina B12", ["B12", "kobalamina", "cyjanokobalamina"], "witaminy"],
+    ["witamina D2", ["D2", "ergokalcyferol"], "witaminy"],
+    ["witamina D3", ["D3", "cholekalcyferol"], "witaminy"],
 ]
 
 # Grupy ludzi w ocenach EFSA.
