@@ -29,6 +29,8 @@ const END = new RegExp(
     'masa netto', 'zawarto[śs][ćc] netto', 'producent:', 'wyprodukowano', 'dystrybutor', 'importer',
     'spos[óo]b u[żz]ycia', 'spos[óo]b przygotowania', 'ostrze[żz]eni', 'termin przydatno',
     'kraj pochodzenia', 'nr partii', 'made in', 'zutaten', 'sl[oa]žen[íi]', 'zlo[žz]enie', '[öo]sszetev',
+    // ostrzeżenie o barwnikach („… E 133. E 102, E 129: mogą mieć szkodliwy wpływ…”) – po kropce razem z numerami
+    '\\.\\s*(?:E\\s?-?\\d{3}[a-z]?[\\s,i]*)+[:\\-–]?\\s*mo[gżz][aą] mie[ćc] szkodliwy', 'mo[gżz][aą] mie[ćc] szkodliwy',
     'sudedamosios', 'sastāvdaļas', 'koostis', 'ingredien[tț]e', 'skladi[šs]t',
     'ingredients?\\s*:', 'sk[łlt]adniki\\s*:',
     '\\b(de|en|cz|sk|hu|lt|lv|ro|ua|gb|fr|it|es|nl)\\s*[:/]\\s',
@@ -61,6 +63,11 @@ const CATEGORIES = [
   'emulsifier', 'emulsifiers', 'preservative', 'preservatives', 'colour', 'colours',
   'color', 'colors', 'antioxidant', 'antioxidants', 'acidity regulator', 'thickener',
   'stabiliser', 'stabilizer', 'sweetener', 'sweeteners', 'flavour enhancer', 'raising agent',
+  'substancja konserwujaca', 'substancje konserwujace', 'substancja wiazaca', 'substancje wiazace',
+  'substancja wzbogacajaca', 'substancje wzbogacajace', 'substancja utrzymujaca wilgoc',
+  'substancje utrzymujace wilgoc', 'substancja przeciwzbrylajaca', 'substancje przeciwzbrylajace',
+  'substancja glazurujaca', 'substancje glazurujace', 'nosnik', 'nosniki', 'sekwestrant', 'gaz do pakowania',
+  'acid', 'acids', 'acidity regulators', 'thickeners', 'flavour enhancers', 'raising agents', 'stabilisers',
 ];
 
 function isCategory(name: string): boolean {
@@ -102,7 +109,9 @@ export function splitTopLevel(text: string): string[] {
     if (char === '(' || char === '[') depth++;
     if ((char === ')' || char === ']') && depth > 0) depth--;
     // Kropka dzieli tylko, gdy po niej jest spacja (nie „2.5” i nie „E 330.”) – np. „…kakao. Emulgator…”.
-    const isDot = char === '.' && /\s/.test(text[i + 1] ?? '') && !/\d/.test(text[i - 1] ?? '');
+    // Po liczbie dzielimy tylko, gdy dalej jest litera: „E 133. E 102” tak, „2. 5” nie.
+    const isDot =
+      char === '.' && /\s/.test(text[i + 1] ?? '') && (!/\d/.test(text[i - 1] ?? '') || /^\s+\p{L}/u.test(text.slice(i + 1)));
     if ((char === ',' || char === ';' || char === '•' || char === '\n' || char === '·' || isDot) && depth === 0) {
       parts.push(current);
       current = '';
@@ -120,6 +129,7 @@ function clean(part: string): string {
     .replace(/\d+([.,]\d+)?\s*%/g, '') // "20%" / "2,5 %"
     .replace(/[*†‡_¹²³]/g, '') // gwiazdki, odnośniki i podkreślenia (Open Food Facts tak zaznacza alergeny)
     .replace(/\bw zmiennych proporcjach\b/gi, '')
+    .replace(/^\s*w tym\s+/i, '') // „w tym gorczyca” -> „gorczyca”
     .replace(/\s(minimum|min\.?|co najmniej)\s*$/i, '')
     .replace(/\s\d+([.,]\d+)?\s*(g|mg|kg|ml)$/i, '') // „mąka pszenna 104 g”
     .replace(/[()[\]{}]/g, ' ') // pojedynczy, niesparowany nawias

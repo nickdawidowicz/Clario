@@ -11,7 +11,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { analyzeProduct } from '../src/analyze';
 import { detectAllergens, AllergenId } from '../src/allergens';
-import { normalize } from '../src/ingredients';
+import { getDictionary, normalize } from '../src/ingredients';
 import { BEAUTY_DB, FOOD_DB, parseProduct } from '../src/sources';
 
 type Database = typeof FOOD_DB;
@@ -41,6 +41,10 @@ if (existsSync(join(dir, 'extra'))) {
     }
   }
 }
+
+// Słowniki budujemy z góry, żeby czas budowy nie wyglądał jak wolna analiza pierwszego produktu.
+getDictionary('food');
+getDictionary('cosmetic');
 
 const count = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
 const top = (m: Map<string, number>, n: number) =>

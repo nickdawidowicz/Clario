@@ -102,6 +102,18 @@ describe('splitIngredients', () => {
     ).toEqual(['pomidory', 'cukier', 'czekolada', 'masa kakaowa', 'tłuszcze']);
   });
 
+  test('ostrzeżenie o barwnikach ucięte, numery E przed nim nie są dublowane', () => {
+    expect(
+      splitIngredients('cukier, barwniki: E 129, E 102, E 133. E 102, E 129: mogą mieć szkodliwy wpływ na aktywność i skupienie uwagi u dzieci.'),
+    ).toEqual(['cukier', 'E 129', 'E 102', 'E 133']);
+  });
+
+  test('„substancja konserwująca (…)” i „w tym …”', () => {
+    expect(splitIngredients('substancja konserwująca (azotyn sodu), przyprawy (w tym gorczyca)')).toEqual([
+      'azotyn sodu', 'przyprawy', 'gorczyca',
+    ]);
+  });
+
   test('„może zawierać” po francusku i niemiecku też ucina', () => {
     expect(splitIngredients('sucre, cacao. Peut contenir des traces de soja')).toEqual(['sucre', 'cacao']);
   });
