@@ -2,6 +2,7 @@
 // Plik zawiera: historię skanów, poprawione składy i ustawienia (bez pamięci podręcznej).
 
 import type { Db } from './db';
+import { SCORE_RULES_SETTING } from './rescore';
 import {
   Correction,
   insertScan,
@@ -121,6 +122,8 @@ export async function importData(db: Db, data: ExportFile, mode: ImportMode): Pr
     for (const [key, value] of Object.entries(data.settings)) {
       await db.runAsync('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', [key, value]);
     }
+    // Zaimportowane wpisy mogą mieć oceny ze starszej wersji – historia przeliczy je przy następnym otwarciu.
+    await db.runAsync('DELETE FROM settings WHERE key = ?', [SCORE_RULES_SETTING]);
   });
 
   return summary;

@@ -5,6 +5,7 @@ import { useCallback, useState } from 'react';
 import { Alert, FlatList, Pressable, Text, View } from 'react-native';
 import { colorFor } from '../scoring';
 import { COLORS, styles, useDb } from '../components/ui';
+import { rescoreHistory } from '../rescore';
 import { clearHistory, deleteScan, listScans, Scan } from '../storage';
 
 function formatDate(iso: string): string {
@@ -19,6 +20,10 @@ export default function HistoryScreen() {
 
   const reload = useCallback(() => {
     listScans(db).then(setScans);
+    // Po aktualizacji aplikacji: przelicz stare oceny (raz) i pokaż nowe.
+    rescoreHistory(db)
+      .then((changed) => (changed ? listScans(db).then(setScans) : undefined))
+      .catch(() => undefined);
   }, [db]);
 
   // Odśwież za każdym razem, gdy ekran się pokazuje.
