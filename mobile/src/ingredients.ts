@@ -60,6 +60,40 @@ const EXTRA_ALIASES: [string, string][] = [
   ['B9', 'kwas foliowy'],
   ['D2', 'witamina D'],
   ['D3', 'witamina D'],
+  ['B5', 'kwas pantotenowy'],
+  ['witamina B5', 'kwas pantotenowy'],
+  ['B7', 'biotyna'],
+  // Bez tego „sól wapniowo-disodowa EDTA” trafiała we fragment „sól”.
+  ['sól wapniowo-disodowa EDTA', 'E385'],
+  ['wersenian wapniowo-disodowy', 'E385'],
+  ['EDTA', 'E385'],
+  ['oleina palmowa', 'olej palmowy'],
+  ['olej z nasion palmowych', 'olej palmowy'],
+  ['olej z pestek palmowych', 'olej palmowy'],
+  ['gliceryna', 'E422'],
+  ['glukonolakton', 'E575'],
+  ['glukono-delta-lakton', 'E575'],
+  ['betanina', 'E162'],
+  ['neohesperydyna DC', 'E959'],
+  ['dekstryna', 'E1400'],
+  ['dextryna', 'E1400'],
+  ['wyciąg z rozmarynu', 'E392'],
+  ['ekstrakt z rozmarynu', 'E392'],
+  ['ekstrakt rozmarynu', 'E392'],
+  ['ekstrakty przypraw', 'ekstrakt z przyprawy'],
+  ['ekstrakty z przypraw', 'ekstrakt z przyprawy'],
+  ['masa kakaowa', 'miazga kakaowa'],
+  ['aromat naturalny', 'Naturalny aromat'],
+  ['nasiona soi', 'soja'],
+  ['obrane nasiona soi', 'soja'],
+  ['natka pietruszki', 'pietruszka'],
+  ['koperek', 'koper'],
+  ['ogórki', 'ogórek'],
+  ['pestki dyni', 'nasiona dyni'],
+  ['grysik pszenny', 'kasza manna'],
+  ['fermenty mlekowe', 'Kultury bakterii'],
+  ['bakterie fermentacji kwasu mlekowego', 'Kultury bakterii'],
+  ['shea', 'masło shea'],
 ];
 
 export function normalize(text: string): string {
@@ -312,6 +346,40 @@ export function editDistance(a: string, b: string, max: number): number {
   return prev[b.length];
 }
 
+// Polska odmiana (liczba mnoga, inny rodzaj): „aromaty naturalne” -> „aromat naturalny”, „figi” -> „figa”.
+// Zmieniamy tylko końcówki słów od 4 liter, najwyżej w 3-wyrazowej nazwie (do 64 prób).
+function endings(word: string): string[] {
+  if (word.length < 4) return [word];
+  const stem = word.slice(0, -1);
+  if (word.endsWith('ow')) return [word, word.slice(0, -2)];
+  switch (word[word.length - 1]) {
+    case 'y':
+      return [word, stem, stem + 'a'];
+    case 'i':
+      return [word, stem + 'a', stem];
+    case 'e':
+      return [word, stem + 'y', stem + 'a', stem + 'o', stem];
+    case 'a':
+      return [word, stem + 'o', stem + 'y'];
+    default:
+      return [word];
+  }
+}
+
+function inflected(text: string, dict: Dictionary): IngredientEntry | undefined {
+  const words = text.split(' ');
+  if (words.length > 3) return undefined;
+  let variants = [''];
+  for (const word of words) {
+    variants = variants.flatMap((v) => endings(word).map((e) => (v ? `${v} ${e}` : e)));
+  }
+  for (const v of variants) {
+    const found = dict.byAlias.get(v);
+    if (found) return found;
+  }
+  return undefined;
+}
+
 // Szuka wpisu dla jednego składnika, np. "emulgator lecytyny (soja)".
 // 1. Dokładne dopasowanie całej nazwy.
 // 2. Najdłuższy fragment (całe słowa), który jest nazwą ze słownika: "olej palmowy utwardzony" -> "olej palmowy".
@@ -321,7 +389,7 @@ export function matchIngredient(ingredient: string, dict: Dictionary): Match | n
   const text = normalize(ingredient);
   if (text === '') return null;
 
-  const exact = dict.byAlias.get(text);
+  const exact = dict.byAlias.get(text) ?? inflected(text, dict);
   if (exact) return { entry: exact, fuzzy: false };
 
   // Fragmenty nazwy (całe słowa). Wygrywa najpoważniejszy poziom, przy remisie – najdłuższy fragment:

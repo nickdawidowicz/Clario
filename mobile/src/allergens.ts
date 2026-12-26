@@ -20,7 +20,7 @@ export const ALLERGENS: Allergen[] = [
   {
     id: 'gluten',
     name: 'Gluten (pszenica, żyto, jęczmień, owies, orkisz)',
-    pattern: /\b(pszen\w*|zyt(o|a|ni|nia|nie|niej|nich)\w*|jeczmie\w*|owies|owsa|owsian\w*|orkisz\w*|gluten\w*|wheat|rye|barley|oats?|spelt|kamut|semolin\w*|triticum|hordeum|avena)\b/,
+    pattern: /\b(pszen\w*|zyt(o|a|ni|nia|nie|niej|nich)\w*|jeczmie\w*|owies|owsa|owsian\w*|orkisz\w*|gluten\w*|kuskus\w*|bulgur\w*|seitan|wheat|rye|barley|oats?|spelt|kamut|semolin\w*|couscous|triticum|hordeum|avena)\b/,
   },
   {
     id: 'crustaceans',
@@ -31,14 +31,15 @@ export const ALLERGENS: Allergen[] = [
   {
     id: 'fish',
     name: 'Ryby',
-    pattern: /\b(ryb\w*|fish|losos\w*|tunczyk\w*|dorsz\w*|sardyn\w*|makrel\w*|sledz\w*|anchois|salmon|tuna|cod)\b/,
+    pattern: /\b(ryb\w*|fish|losos\w*|tunczyk\w*|dorsz\w*|sardyn\w*|makrel\w*|sledz\w*|anchois|mintaj\w*|pstrag\w*|szprot\w*|morszczuk\w*|halibut\w*|tilapi\w*|pangi|panga|miruna|mirun\w*|dorsz\w*|sandacz\w*|wegorz\w*|flader|fladr\w*|bonito|katsuwonus|theragra|gadus|salmo|salmon|tuna|cod|anchov\w*|sardines?)\b/,
   },
   { id: 'peanuts', name: 'Orzeszki ziemne (arachidowe)', pattern: /\b(orzesz\w* ziemn\w*|arachid\w*|peanuts?|groundnuts?)\b/ },
-  { id: 'soy', name: 'Soja', pattern: /\b(soj\w*|soy\w*|soya|glycine soja)\b/ },
+  // „soi” (z soi, ziarno soi) to też soja – bez tego lecytyna „z soi” nie dawała ostrzeżenia.
+  { id: 'soy', name: 'Soja', pattern: /\b(soj\w*|soi|soy\w*|soya|glycine soja|edamame|tofu)\b/ },
   {
     id: 'milk',
     name: 'Mleko (w tym laktoza)',
-    pattern: /\b(mlek\w*|mleczn\w*|serwatk\w*|ser|sera|sery|serow\w*|smietan\w*|smietank\w*|maslo|masla|maslem|jogurt\w*|kefir\w*|laktoz\w*|kazein\w*|milk|lactose|casein\w*|whey|butter|cream|cheese)\b/,
+    pattern: /\b(mlek\w*|mleczn\w*|serwatk\w*|ser|sera|sery|serow\w*|smietan\w*|smietank\w*|serek|serka|serkiem|twarog\w*|maslo|masla|maslem|maslank\w*|mleczk\w*|jogurt\w*|kefir\w*|laktoz\w*|kazein\w*|mozzarell\w*|parmezan\w*|mascarpone|ricott\w*|ementaler\w*|gouda|edam\w*|cheddar\w*|feta|brie|camembert\w*|gorgonzol\w*|pecorino|halloumi|skyr\w*|ghee|milk|lactose|casein\w*|whey|butter|cream|cheese)\b/,
   },
   {
     id: 'nuts',
@@ -68,7 +69,11 @@ const NOT_ALLERGENS = [
   /\bshea butter\b/g,
   /\bmasl\w* shea\b/g,
   /\bml\w* kokosow\w*/g, // mleko / mleczko kokosowe
+  /\borzech\w* kokosow\w*/g, // orzech kokosowy – nie jest orzechem z listy alergenów UE
+  // masło orzechowe / arachidowe – to orzechy, nie mleko (usuwamy samo słowo „masło”, orzechy zostają)
+  /\bmasl\w*(?= (orzechow|z orzechow|arachidow|migdalow|sezamow))/g,
   /\bcoconut milk\b/g,
+  /\bryb(oflawin|onukleotyd|oz)\w*/g, // ryboflawina (witamina B2), rybonukleotydy, ryboza – nie ryba
   /\bmleczan\w*/g, // mleczan (np. wapnia) – sól kwasu mlekowego, nie mleko
   /\bkwas\w* mlekow\w*/g,
   /\blactic acid\b/g,

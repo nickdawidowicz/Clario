@@ -56,11 +56,12 @@ function hasNutrition(n: Nutriments | null | undefined): n is Nutriments {
   return !!n && n.sugars !== null && n.salt !== null && n.saturatedFat !== null;
 }
 
-function nutrientWhy(rule: { label: string; medium: number; high: number }): string {
+function nutrientWhy(rule: { label: string; medium: number; high: number; veryHigh: number }): string {
   return (
     `${rule.label}: według brytyjskich wytycznych znakowania żywności (FSA) powyżej ${fmt(rule.medium)} g na 100 g ` +
-    `to „średnio”, a powyżej ${fmt(rule.high)} g – „dużo”. Nadmiar zwiększa ryzyko chorób serca, nadciśnienia ` +
-    'lub otyłości, dlatego warto wybierać produkty z mniejszą ilością.'
+    `to „średnio”, a powyżej ${fmt(rule.high)} g – „dużo”. Ponad ${fmt(rule.veryHigh)} g (dwa razy więcej) odejmujemy ` +
+    'więcej punktów. Nadmiar zwiększa ryzyko chorób serca, nadciśnienia lub otyłości, dlatego warto wybierać ' +
+    'produkty z mniejszą ilością.'
   );
 }
 
@@ -71,7 +72,15 @@ function nutrientItems(n: Nutriments): ScoreItem[] {
   for (const key of keys) {
     const rule = SCORING.nutrients[key];
     const value = n[key]!;
-    if (value > rule.high) {
+    if (value > rule.veryHigh) {
+      items.push({
+        label: rule.label,
+        detail: `bardzo dużo: ${fmt(value)} g/100 g (ponad dwa razy więcej niż ${fmt(rule.high)} g)`,
+        points: -rule.veryHighPoints,
+        sourceUrl: SCORING.nutrientsSource,
+        why: nutrientWhy(rule),
+      });
+    } else if (value > rule.high) {
       items.push({
         label: rule.label,
         detail: `dużo: ${fmt(value)} g/100 g (więcej niż ${fmt(rule.high)} g)`,

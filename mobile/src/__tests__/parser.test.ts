@@ -71,6 +71,41 @@ describe('splitIngredients', () => {
     ]);
   });
 
+  test('kilka nawiasów po nazwie: procent pominięty, środek rozbity', () => {
+    expect(splitIngredients('makaron (91,7%) [mąka pszenna, sól, stabilizatory (trifosforany, guma guar)]; kurkuma')).toEqual([
+      'makaron', 'mąka pszenna', 'sól', 'trifosforany', 'guma guar', 'kurkuma',
+    ]);
+    expect(splitIngredients('curry w proszku (9,2%) (kurkuma, anyż), pieprz')).toEqual(['curry w proszku', 'kurkuma', 'anyż', 'pieprz']);
+  });
+
+  test('kropka po nawiasie nie skleja środka', () => {
+    expect(splitIngredients('cukier, kultury bakterii (Streptococcus thermophilus, Lactobacillus bulgaricus).')).toEqual([
+      'cukier', 'kultury bakterii', 'Streptococcus thermophilus', 'Lactobacillus bulgaricus',
+    ]);
+  });
+
+  test('„oleje roślinne (palmowy, rzepakowy)” i „mąka (pszenna)” – nazwa rodzaju dopisana', () => {
+    expect(splitIngredients('oleje roślinne (palmowy, rzepakowe), mąka (pszenna, kukurydziana)')).toEqual([
+      'oleje roślinne', 'olej palmowy', 'olej rzepakowy', 'mąka', 'mąka pszenna', 'mąka kukurydziana',
+    ]);
+    expect(splitIngredients('tłuszcze roślinne: palmowy nieutwardzony, shea')).toEqual(['tłuszcz palmowy nieutwardzony', 'shea']);
+    // określona nazwa przed nawiasem zostaje bez zmian
+    expect(splitIngredients('olej palmowy (rafinowany)')).toEqual(['olej palmowy', 'rafinowany']);
+  });
+
+  test('dopiski, które nie są składnikami', () => {
+    expect(
+      splitIngredients(
+        'pomidory, cukier, bez dodatku konserwantów, 148 g pomidorów na 100 g ketchupu, czekolada (zawierają mleko), ' +
+          'pochodzenie: Polska, masa kakaowa minimum 50%, tłuszcze w zmiennych proporcjach. Śladowe ilości orzechów.',
+      ),
+    ).toEqual(['pomidory', 'cukier', 'czekolada', 'masa kakaowa', 'tłuszcze']);
+  });
+
+  test('„może zawierać” po francusku i niemiecku też ucina', () => {
+    expect(splitIngredients('sucre, cacao. Peut contenir des traces de soja')).toEqual(['sucre', 'cacao']);
+  });
+
   test('pusty tekst -> pusta lista', () => {
     expect(splitIngredients('')).toEqual([]);
     expect(splitIngredients('Składniki:  ')).toEqual([]);
@@ -87,6 +122,18 @@ describe('findEntry', () => {
   test('dopasowanie bez polskich znaków (błąd OCR)', () => {
     expect(findEntry('benzoesan sodu', FOOD)?.name).toBe('Benzoesan sodu');
     expect(findEntry('Olej Palmowy', FOOD)?.name).toBe('Olej palmowy');
+  });
+
+  test('myślnik jako separator, gdy słownik zna kawałki', () => {
+    expect(parseIngredients('E330 - olej palmowy - E211', FOOD).map((i) => i.text)).toEqual(['E330', 'olej palmowy', 'E211']);
+    // przeniesienie wyrazu („Potassium Hydro - xide”) zostaje jednym składnikiem
+    expect(parseIngredients('Sodium Laure - th Sulfate', COSMETIC).map((i) => i.text)).toEqual(['Sodium Laure - th Sulfate']);
+  });
+
+  test('liczba mnoga i inny rodzaj bez oznaczenia literówki', () => {
+    const m = parseIngredients('oleje palmowe', FOOD)[0];
+    expect(m.entry?.name).toBe('Olej palmowy');
+    expect(m.fuzzy).toBeUndefined();
   });
 
   test('nie dopasowuje kawałka słowa', () => {

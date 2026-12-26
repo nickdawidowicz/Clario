@@ -22,7 +22,7 @@ describe('jedzenie z wartościami odżywczymi', () => {
     expect(r).toMatchObject({ status: 'scored', score: 100, partial: false });
   });
 
-  test('Nutella: dużo cukru (−20), średnio soli? nie, dużo tłuszczów nasyconych (−20), NOVA 4 (−15)', () => {
+  test('Nutella: bardzo dużo cukru (−35) i tłuszczów nasyconych (−35), NOVA 4 (−15)', () => {
     const r = scoreProduct({
       type: 'food',
       ingredients: [],
@@ -31,14 +31,25 @@ describe('jedzenie z wartościami odżywczymi', () => {
     });
     expect(r.status).toBe('scored');
     if (r.status !== 'scored') return;
-    expect(r.score).toBe(45);
+    expect(r.score).toBe(15);
     expect(r.items.map((i) => [i.label, i.points])).toEqual([
-      ['Cukry', -20],
-      ['Tłuszcze nasycone', -20],
+      ['Cukry', -35],
+      ['Tłuszcze nasycone', -35],
       ['Żywność ultraprzetworzona', -15],
     ]);
     // każda pozycja za wartości odżywcze ma źródło progów
     expect(r.items[0].sourceUrl).toContain('gov.uk');
+  });
+
+  test('czysty cukier, miód, sos sojowy nie są „dobrze” (próg „bardzo dużo”)', () => {
+    const sugar = scoreProduct({ type: 'food', ingredients: [], nutriments: nutr({ sugars: 100 }) });
+    expect(sugar).toMatchObject({ score: 65 });
+    const soy = scoreProduct({
+      type: 'food', ingredients: [], nutriments: nutr({ salt: 16, proteins: 8, energyKcal: 60 }),
+    });
+    expect(soy).toMatchObject({ score: 70 });
+    // dokładnie 2× próg to jeszcze „dużo”, nie „bardzo dużo”
+    expect(scoreProduct({ type: 'food', ingredients: [], nutriments: nutr({ salt: 3 }) })).toMatchObject({ score: 80 });
   });
 
   test('progi są ostre: dokładnie 5 g cukru to jeszcze nie „średnio”', () => {
